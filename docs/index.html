@@ -44,6 +44,11 @@
   .btn.ghost{border:1px solid #2f3a33;color:var(--text)}
   .btn.ghost:hover{border-color:var(--green)}
   .btn svg{width:20px;height:20px}
+  .ioslink{margin:0 0 14px;color:var(--muted);font-size:15px}
+  .ioslink a{font-weight:700;text-decoration:none}
+  .ioslink a:hover{text-decoration:underline}
+  .ioscta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;max-width:820px}
+  .ioscta p{margin:0;flex:1;min-width:220px;color:var(--muted)}
   .trust{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;color:var(--muted);font-size:14px}
   .trust span::before{content:"✓ ";color:var(--green);font-weight:800}
   .countdown{display:inline-flex;gap:18px;margin-top:28px;padding:12px 22px;border:1px solid var(--line);background:var(--panel);border-radius:16px}
@@ -151,6 +156,7 @@
       <a href="#how">How it works</a>
       <a href="#privacy">Privacy</a>
       <a href="#install">Install</a>
+      <a class="gh" href="ios.html">iPhone</a>
       <a class="gh" href="https://github.com/Alxthms2/Doomsday_shield">GitHub</a>
     </div>
   </nav>
@@ -164,11 +170,12 @@
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18a.38.38 0 00-.66-.38l-1.87 3.22a11.5 11.5 0 00-9.82 0L5.22 5.92a.38.38 0 10-.66.38L6.4 9.48A10.8 10.8 0 001 18h22a10.8 10.8 0 00-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/></svg>
         Download for Android
       </a>
-      <a class="btn ghost" href="https://github.com/Alxthms2/Doomsday_shield/releases/latest/download/doomsday-shield-extension.zip">
+      <a class="btn ghost" href="https://github.com/Alxthms2/Doomsday_shield/releases/download/extension-latest/doomsday-shield-extension.zip">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg>
         Browser extension
       </a>
     </div>
+    <p class="ioslink">On iPhone? <a href="ios.html">Get the iPhone Spoiler Kit →</a></p>
     <div class="trust"><span>No internet permission</span><span>Nothing stored</span><span>No ads or trackers</span><span>Open source</span></div>
     <div class="cd-label" id="cdLabel">Theatrical release · Dec 18, 2026</div>
     <div class="countdown" id="cd"><div><b id="d">–</b><span>days</span></div><div><b id="h">–</b><span>hrs</span></div><div><b id="m">–</b><span>min</span></div><div><b id="s">–</b><span>sec</span></div></div>
@@ -280,15 +287,19 @@
       <li>Optional: add the <b>Spoiler shield</b> tile to Quick Settings for one-tap on/off.</li>
     </ol>
     <ol class="steps hide" id="t-desktop">
-      <li><a href="https://github.com/Alxthms2/Doomsday_shield/releases/latest/download/doomsday-shield-extension.zip">Download the extension zip</a> and unzip it.</li>
+      <li><a href="https://github.com/Alxthms2/Doomsday_shield/releases/download/extension-latest/doomsday-shield-extension.zip">Download the extension zip</a> and unzip it.</li>
       <li>Open <code>chrome://extensions</code> (or <code>edge://extensions</code> / <code>brave://extensions</code>) and turn on <b>Developer mode</b>.</li>
       <li>Click <b>Load unpacked</b> and choose the unzipped folder. Pin the shield icon.</li>
       <li>Open X or YouTube and search the movie: spoilers are blurred. Click a blur to reveal it.</li>
     </ol>
-    <ol class="steps hide" id="t-iphone">
-      <li>Apple doesn't let any iPhone app see or cover what other apps show, so an app version isn't possible.</li>
-      <li>Your best option is to use X, YouTube and Instagram on a computer with the browser extension, or keep notifications and Explore tabs off until you've watched it.</li>
+    <div class="hide" id="t-iphone">
+    <ol class="steps">
+      <li>Apple doesn't let any iPhone app see inside other apps, so there's no iPhone version of the Android app.</li>
+      <li><b>Layer 1:</b> install the free <b>Orion browser</b>, which can run the Doomsday Shield extension, and use X, YouTube and Reddit there. Spoilers get blurred as you scroll.</li>
+      <li><b>Layer 2:</b> paste our ready-made mute lists into X Muted words, TikTok Filter keywords, Threads and Instagram Hidden Words, and mute the spoiler subreddits.</li>
     </ol>
+    <div class="ioscta"><p>A step-by-step checklist with copy-paste word lists. It takes about 10 minutes.</p><a class="btn primary" href="ios.html">Open the iPhone Spoiler Kit</a></div>
+    </div>
   </div>
 </section>
 
@@ -299,6 +310,7 @@
     <details><summary>Can it read my DMs or messages?</summary><p>Only in apps you switch on. WhatsApp, Telegram and Snapchat are off by default, and Android itself stops the shield from seeing any app you haven't ticked. Even in apps it does see, it never saves anything, and it never reads what you type.</p></details>
     <details><summary>Does it slow my phone down or drain battery?</summary><p>It only works while one of your chosen apps is open, and only checks when the screen changes. Day to day you shouldn't notice it.</p></details>
     <details><summary>Will it block every spoiler?</summary><p>It catches spoilers that come with text: captions, titles, hashtags, comments and on-screen labels. That's where nearly all of them are. A video with no text at all can slip through. Use <b>Strict</b> mode or add your own words for more coverage.</p></details>
+    <details><summary>Is there an iPhone version?</summary><p>Not as an app: iOS doesn't allow any app to see or cover what other apps show. The <a href="ios.html">iPhone Spoiler Kit</a> gets you close. It runs the Doomsday Shield extension in the Orion browser and gives you ready-made mute lists for X, TikTok, Instagram, Threads and Reddit.</p></details>
     <details><summary>Why isn't it on the Play Store?</summary><p>Google reviews apps that use the Accessibility permission more slowly, and the movie comes out on Dec 18. A Play Store version may follow. Until then the APK here is built automatically from the public source code.</p></details>
     <details><summary>How do I verify the download?</summary><p>Each release includes <code>SHA256SUMS.txt</code> with file checksums and the APK's signing certificate. Every build log is public in the repository's Actions tab.</p></details>
   </div>
@@ -335,6 +347,20 @@
       if(window.innerWidth<=760){ wrap.scrollLeft=(1180*sc-w)/2; }
     }
     fit(); window.addEventListener('resize',fit);
+    // Android download: if no signed release is published yet, don't send people to a 404.
+    var isIOS=/iPhone|iPad/.test(navigator.userAgent);
+    try{
+      fetch('https://api.github.com/repos/Alxthms2/Doomsday_shield/releases/latest').then(function(r){return r.ok?r.json():null}).then(function(rel){
+        var ok=rel&&rel.assets&&rel.assets.some(function(x){return x.name==='doomsday-shield.apk'});
+        if(ok) return;
+        document.querySelectorAll('a[href$="doomsday-shield.apk"]').forEach(function(a){
+          a.href='https://github.com/Alxthms2/Doomsday_shield/releases';
+          if(a.classList.contains('btn')&&!isIOS){var sv=a.querySelector('svg');a.lastChild.textContent=' Android app: publishing shortly';}
+        });
+        var n=document.createElement('p');n.className='ioslink';n.innerHTML='The signed Android build is being published. The browser extension and the <a href="ios.html">iPhone kit</a> work right now.';
+        var cta=document.querySelector('.cta'); if(cta&&!isIOS) cta.parentNode.insertBefore(n,cta.nextSibling);
+      }).catch(function(){});
+    }catch(e){}
     // install tabs
     document.querySelectorAll('.tabs button').forEach(function(b){
       b.addEventListener('click',function(){
@@ -343,7 +369,12 @@
       });
     });
     // Point iPhone visitors at the iPhone tab
-    if(/iPhone|iPad/.test(navigator.userAgent)){document.querySelector('[data-t="iphone"]').click();}
+    if(/iPhone|iPad/.test(navigator.userAgent)){
+      document.querySelector('[data-t="iphone"]').click();
+      var cta=document.querySelector('.btn.primary');
+      if(cta){cta.href='ios.html';var sv=cta.querySelector('svg');if(sv)sv.remove();cta.lastChild.textContent='\uD83C\uDF4F Get the iPhone Spoiler Kit';}
+      var il=document.querySelector('.ioslink');if(il)il.style.display='none';
+    }
   })();
 </script>
 </body>

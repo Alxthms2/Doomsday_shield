@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write   # needed to publish GitHub Releases on tags
+  contents: write   # needed to publish GitHub Releases
 
 jobs:
   build:
@@ -15,6 +15,7 @@ jobs:
     env:
       ANDROID_HOME: /usr/local/lib/android/sdk
       ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
 
@@ -26,6 +27,12 @@ jobs:
       - name: Accept SDK licenses
         run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null || true
 
+      - name: Read app version
+        run: |
+          VERSION=$(grep -oP 'versionName\s*=\s*"\K[^"]+' app/build.gradle.kts)
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          echo "App version: $VERSION"
+
       - name: Load signing key (if configured)
         env:
           KEYSTORE_B64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
@@ -35,7 +42,7 @@ jobs:
             echo "SIGNING_KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
             echo "Release signing key loaded."
           else
-            echo "No signing secrets: release build will use the debug key."
+            echo "No signing secrets: the APK will use the debug key and no app release will be published."
           fi
 
       - name: Build APK
@@ -52,11 +59,12 @@ jobs:
       - name: Package browser extension
         run: |
           cd extension && zip -qr ../dist/doomsday-shield-extension.zip . && cd ..
+          cp dist/doomsday-shield-extension.zip dist/doomsday-shield-extension.xpi
 
       - name: Checksums + signing certificate
         run: |
           cd dist
-          sha256sum doomsday-shield.apk doomsday-shield-extension.zip > SHA256SUMS.txt
+          sha256sum doomsday-shield.apk doomsday-shield-extension.zip doomsday-shield-extension.xpi > SHA256SUMS.txt
           APKSIGNER=$(ls $ANDROID_HOME/build-tools/*/apksigner | sort -V | tail -1)
           echo "" >> SHA256SUMS.txt
           echo "APK signing certificate:" >> SHA256SUMS.txt
@@ -68,19 +76,54 @@ jobs:
           name: doomsday-shield
           path: dist/*
 
-      - name: Refuse to publish an unsigned release
-        if: startsWith(github.ref, 'refs/tags/v') && env.SIGNING_KEYSTORE_PATH == ''
-        run: |
-          echo "::error::Add the SIGNING_* repository secrets before tagging a release."
-          exit 1
-
-      - name: Publish GitHub Release
-        if: startsWith(github.ref, 'refs/tags/v')
+      # The browser extension needs no signing, so every build on main refreshes a rolling
+      # pre-release. That keeps the website's extension download links working at all times.
+      - name: Publish rolling extension download
+        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
         uses: softprops/action-gh-release@v2
         with:
-          name: Doomsday Shield ${{ github.ref_name }}
+          tag_name: extension-latest
+          name: Browser extension (latest build)
+          prerelease: true
+          make_latest: false
+          overwrite_files: true
+          body: |
+            Always the newest Doomsday Shield browser extension, rebuilt from `main` on every change.
+            Chrome/Edge/Brave: unzip, open chrome://extensions, turn on Developer mode, click Load unpacked.
+            iPhone (Orion browser): ••• → Extensions → + → Install from file.
+            The Android app is in the main (non pre-release) releases.
+          files: |
+            dist/doomsday-shield-extension.zip
+            dist/doomsday-shield-extension.xpi
+
+      - name: Decide whether to publish an app release
+        id: rel
+        run: |
+          PUBLISH=false
+          if [ -n "${SIGNING_KEYSTORE_PATH:-}" ]; then
+            if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+              PUBLISH=true
+            elif ! gh release view "v$VERSION" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+              # First signed build of this version: publish it automatically.
+              PUBLISH=true
+            fi
+          elif [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            echo "::error::Add the SIGNING_* repository secrets before tagging a release."
+            exit 1
+          fi
+          echo "publish=$PUBLISH" >> "$GITHUB_OUTPUT"
+          echo "Publish app release v$VERSION: $PUBLISH"
+
+      - name: Publish app release
+        if: steps.rel.outputs.publish == 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ env.VERSION }}
+          name: Doomsday Shield v${{ env.VERSION }}
           body_path: RELEASE_NOTES.md
+          make_latest: true
           files: |
             dist/doomsday-shield.apk
             dist/doomsday-shield-extension.zip
+            dist/doomsday-shield-extension.xpi
             dist/SHA256SUMS.txt

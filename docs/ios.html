@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iPhone Spoiler Kit · Doomsday Shield</title>
+<meta name="description" content="Block Avengers: Doomsday spoilers on iPhone: the Doomsday Shield extension in the Orion browser, plus ready-to-paste mute lists for X, TikTok, Instagram, Threads and Reddit.">
+<link rel="icon" href="favicon.png">
+<link rel="canonical" href="https://alxthms2.github.io/Doomsday_shield/ios.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="iPhone Spoiler Kit: block Avengers: Doomsday spoilers on iOS">
+<meta property="og:description" content="10 minutes to a spoiler-proof iPhone: the browser extension in Orion and copy-paste mute lists for X, TikTok, Instagram, Threads and Reddit.">
+<meta property="og:url" content="https://alxthms2.github.io/Doomsday_shield/ios.html">
+<meta property="og:image" content="https://alxthms2.github.io/Doomsday_shield/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://alxthms2.github.io/Doomsday_shield/og.jpg">
+<meta name="theme-color" content="#0b0f0d">
+<style>
+  :root{--bg:#0b0f0d;--panel:#111915;--line:#1f2b24;--text:#e6f4ea;--muted:#8aa596;--green:#4ade80;--green-d:#16a34a;--amber:#fbbf24}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:var(--green)}
+  .wrap{max-width:900px;margin:0 auto;padding:0 20px}
+  nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--text);text-decoration:none}
+  .brand img{width:32px;height:32px}
+  nav a.back{color:var(--muted);text-decoration:none;font-size:15px}
+  header{padding:40px 0 20px;position:relative}
+  header::before{content:"";position:absolute;inset:-60px -40vw auto;height:420px;background:radial-gradient(50% 60% at 50% 0%,rgba(74,222,128,.16),transparent 70%);z-index:-1}
+  .pill{display:inline-flex;gap:8px;align-items:center;border:1px solid #24432f;background:#10201a;color:#bbf7d0;border-radius:99px;padding:5px 13px;font-size:13px;font-weight:600}
+  h1{font-size:clamp(32px,6vw,52px);line-height:1.06;margin:18px 0 12px;letter-spacing:-.02em}
+  h1 em{font-style:normal;color:var(--green)}
+  .lead{color:var(--muted);font-size:18px;margin:0 0 18px;max-width:720px}
+  .progress{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:10px 0 0}
+  .bar{flex:1;height:8px;background:#0b110e;border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green-d),var(--green));transition:width .3s}
+  .progress b{font-variant-numeric:tabular-nums;color:var(--green);min-width:48px;text-align:right}
+  .note{background:#1b1708;border:1px solid #4a3d10;color:#fde68a;border-radius:14px;padding:14px 16px;margin:22px 0;font-size:15px}
+  .note b{color:#fff3c4}
+  section{padding:34px 0 10px}
+  h2{font-size:clamp(24px,3.6vw,32px);margin:0 0 6px;letter-spacing:-.01em}
+  h2 .tag{font-size:12px;vertical-align:middle;margin-left:8px;padding:3px 9px;border-radius:99px;background:#16231b;border:1px solid #24432f;color:var(--green);letter-spacing:.06em;text-transform:uppercase}
+  .sub{color:var(--muted);margin:0 0 18px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 18px 8px;margin-bottom:14px}
+  .card h3{margin:0 0 4px;font-size:19px;display:flex;align-items:center;gap:10px}
+  .card h3 .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:15px;font-weight:800;flex:none}
+  .card .what{color:var(--muted);font-size:14.5px;margin:0 0 12px}
+  .steps{list-style:none;padding:0;margin:0 0 10px}
+  .steps li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid #18221c}
+  .steps li:first-child{border-top:0}
+  .steps input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;margin:1px 0 0;border-radius:7px;border:2px solid #2f4a39;background:#0b110e;cursor:pointer;display:grid;place-items:center}
+  .steps input:checked{background:var(--green-d);border-color:var(--green-d)}
+  .steps input:checked::after{content:"✓";color:#fff;font-size:14px;font-weight:900;line-height:1}
+  .steps li.done span{color:var(--muted);text-decoration:line-through;text-decoration-color:#3a5244}
+  .path{display:inline;background:#0f1612;border:1px solid var(--line);padding:1px 7px;border-radius:7px;font-size:.92em;white-space:normal}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+  .chip{background:#13231a;border:1px solid #27503a;color:#d1fae5;border-radius:99px;padding:6px 12px;font-size:14px;cursor:pointer;font-family:inherit;transition:background .15s}
+  .chip:hover{background:#1a3324}
+  .chip.copied{background:var(--green-d);border-color:var(--green-d);color:#fff}
+  .btnrow{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 12px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;font-weight:700;text-decoration:none;font-size:15px;border:0;cursor:pointer;font-family:inherit}
+  .btn.primary{background:var(--green-d);color:#fff}
+  .btn.ghost{background:transparent;border:1px solid #2f3a33;color:var(--text)}
+  .limits{color:var(--muted);font-size:13.5px;margin:0 0 12px}
+  .limits b{color:#d6e7dc}
+  .score{display:grid;grid-template-columns:1fr auto;gap:0;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:15px}
+  .score div{padding:11px 16px;border-top:1px solid #18221c}
+  .score div:nth-child(-n+2){border-top:0}
+  .score .r{text-align:right;color:var(--green);font-weight:700;white-space:nowrap}
+  .score .r.mid{color:var(--amber)}
+  details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+  summary{cursor:pointer;font-weight:700;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";float:right;color:var(--green);font-weight:800}
+  details[open] summary::after{content:"–"}
+  details p{color:var(--muted);margin:8px 0 0}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--green-d);color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;opacity:0;transition:all .2s;pointer-events:none;z-index:9}
+  .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+  footer{border-top:1px solid #141c17;margin-top:40px;padding:26px 0 40px;color:var(--muted);font-size:13.5px;text-align:center}
+  footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="brand" href="./"><img src="icon.png" alt="">Doomsday Shield</a>
+    <a class="back" href="./">← Main site</a>
+  </nav>
+
+  <header>
+    <span class="pill">🍏 iPhone &amp; iPad</span>
+    <h1>The iPhone <em>Spoiler Kit.</em></h1>
+    <p class="lead">Apple doesn't let any app see or cover what other apps show, so an iPhone version of the Android app isn't possible. This kit gets you as close as iOS allows in about 10 minutes: the Doomsday Shield extension inside a browser, plus the right mute lists for X, TikTok, Instagram, Threads and Reddit.</p>
+    <div class="progress"><div class="bar"><i id="bar"></i></div><b id="pct">0%</b></div>
+  </header>
+
+  <div class="note"><b>Fastest win:</b> do <b>Layer 1</b> and use X, YouTube and Reddit in the Orion browser until you've watched the movie. Then add the app filters in <b>Layer 2</b> for the apps you can't give up. Your ticks are saved on this device.</div>
+
+  <!-- LAYER 1 -->
+  <section id="layer1">
+    <h2>Layer 1: the shield in a browser <span class="tag">Strongest</span></h2>
+    <p class="sub">Orion is a free, privacy-focused iPhone browser by Kagi that can run desktop browser extensions, including Doomsday Shield. It blurs spoiler posts, videos and comments on X, YouTube, Reddit, Instagram, Threads and Google as you scroll.</p>
+    <div class="card">
+      <h3><span class="ic" style="background:#1e293b;color:#93c5fd">O</span>Doomsday Shield in Orion</h3>
+      <p class="what">Works on the websites of X, YouTube (incl. Shorts), Reddit, Instagram, Threads, TikTok and Google. It's the same extension as on desktop, and it runs fully offline.</p>
+      <ol class="steps" data-group="orion">
+        <li><input type="checkbox"><span>Install <a href="https://apps.apple.com/app/id1484498200" rel="noopener">Orion Browser by Kagi</a> from the App Store. It's free.</span></li>
+        <li><input type="checkbox"><span>In Orion, open this page and download the extension: <a href="https://github.com/Alxthms2/Doomsday_shield/releases/download/extension-latest/doomsday-shield-extension.zip">doomsday-shield-extension.zip</a>. If Orion won't take the .zip, use the <a href="https://github.com/Alxthms2/Doomsday_shield/releases/download/extension-latest/doomsday-shield-extension.xpi">.xpi version</a>.</span></li>
+        <li><input type="checkbox"><span>Tap <span class="path">•••</span> → <span class="path">Settings</span>, then under <b>Extensions</b> turn on Chrome and Firefox extension support.</span></li>
+        <li><input type="checkbox"><span>Tap <span class="path">•••</span> → <span class="path">Extensions</span> → <span class="path">+</span> → <b>Install from file</b>, then pick the file you downloaded.</span></li>
+        <li><input type="checkbox"><span>Log in to x.com, youtube.com and reddit.com in Orion, and add them to your Home Screen (Share → Add to Home Screen) so they open like apps.</span></li>
+        <li><input type="checkbox"><span>Test it: search <b>avengers doomsday</b> on x.com. Matching posts should be blurred, and you can tap one to reveal it.</span></li>
+      </ol>
+      <p class="limits"><b>Honest limits:</b> Orion's extension support on iOS is still in beta, so some sites may behave oddly. If something breaks, toggle the extension off in Orion's Extensions list. Safari isn't supported yet, because a Safari version has to go through Apple's App Store.</p>
+    </div>
+  </section>
+
+  <!-- LAYER 2 -->
+  <section id="layer2">
+    <h2>Layer 2: mute lists inside the apps</h2>
+    <p class="sub">Every big app has a hidden keyword filter. Tap a word to copy it, then paste it into the app. Each app is a little different, so follow its card.</p>
+
+    <!-- X -->
+    <div class="card">
+      <h3><span class="ic" style="background:#0f1419;color:#fff;border:1px solid #333">𝕏</span>X (Twitter): Muted words</h3>
+      <p class="what">Hides posts with these words from your Home timeline and notifications. It's saved to your account, so it also works on your other devices.</p>
+      <ol class="steps" data-group="x">
+        <li><input type="checkbox"><span>Profile picture → <span class="path">Settings and privacy</span> → <span class="path">Privacy and safety</span> → <span class="path">Mute and block</span> → <span class="path">Muted words</span> → <b>+</b></span></li>
+        <li><input type="checkbox"><span>Add each word below, <b>one at a time</b>. Tick <b>Home timeline</b> and <b>Notifications</b>, choose <b>From anyone</b>, and set it to <b>Forever</b> (remove them after you've watched the movie).</span></li>
+      </ol>
+      <div class="chips" data-list="x"></div>
+      <p class="limits"><b>Limits:</b> muted words don't apply to Search or the Explore tab, so avoid both until you've watched it. Muting <b>doomsday</b> also catches #doomsday and "Avengers: Doomsday".</p>
+    </div>
+
+    <!-- TikTok -->
+    <div class="card">
+      <h3><span class="ic" style="background:#111;color:#25f4ee">♪</span>TikTok: Filter keywords</h3>
+      <p class="what">Removes videos with these words or hashtags from For You and Following. Smart Keyword Filters also catch similar words.</p>
+      <ol class="steps" data-group="tiktok">
+        <li><input type="checkbox"><span>Profile → <span class="path">☰</span> → <span class="path">Settings and privacy</span> → <span class="path">Content preferences</span> → <span class="path">Filter keywords</span> → <b>Add keywords</b></span></li>
+        <li><input type="checkbox"><span>Add each word below and switch on <b>For You</b> and <b>Following</b> for it. Turn on <b>Smart Keyword Filters</b> if your app shows the option.</span></li>
+      </ol>
+      <div class="chips" data-list="tiktok"></div>
+    </div>
+
+    <!-- Instagram -->
+    <div class="card">
+      <h3><span class="ic" style="background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af);color:#fff">◎</span>Instagram: two filters</h3>
+      <p class="what">Instagram has no full keyword mute for your feed. These two filters cut suggested spoiler posts and Reels, and hide spoiler comments.</p>
+      <ol class="steps" data-group="instagram">
+        <li><input type="checkbox"><span><b>Suggested posts and Reels:</b> on any suggested post tap <span class="path">•••</span> (on Reels, tap at the bottom right) → <span class="path">Not interested</span> → <b>Don't suggest posts with certain words</b>. Add the hashtags below. They must match the post's hashtags exactly, and the change can take up to 24 hours.</span></li>
+        <li><input type="checkbox"><span><b>Comments and message requests:</b> <span class="path">Settings</span> → <span class="path">Hidden Words</span> → <span class="path">Manage custom words and phrases</span>. Paste the comma list below, then turn on <b>Hide comments</b>.</span></li>
+        <li><input type="checkbox"><span>Stay off the Explore and Reels tabs until you've watched it. Use Instagram in Orion (Layer 1) when you can.</span></li>
+      </ol>
+      <div class="chips" data-list="instagram"></div>
+      <div class="btnrow"><button class="btn ghost" data-copyall="instagram">Copy all, comma-separated</button></div>
+    </div>
+
+    <!-- Threads -->
+    <div class="card">
+      <h3><span class="ic" style="background:#000;color:#fff;border:1px solid #333">@</span>Threads: Hidden Words</h3>
+      <p class="what">Hides Threads posts that contain your custom words. It only applies to posts made after you add them, so set it up early.</p>
+      <ol class="steps" data-group="threads">
+        <li><input type="checkbox"><span>Profile → <span class="path">☰</span> → <span class="path">Privacy</span> → <span class="path">Hidden Words</span> → <span class="path">Manage custom words and phrases</span></span></li>
+        <li><input type="checkbox"><span>Add each word below and tap <b>Add</b> after each one.</span></li>
+      </ol>
+      <div class="chips" data-list="threads"></div>
+    </div>
+
+    <!-- YouTube -->
+    <div class="card">
+      <h3><span class="ic" style="background:#ff0033;color:#fff">▶</span>YouTube: no word filter (use Layer 1)</h3>
+      <p class="what">The YouTube app has no keyword mute. Spoiler thumbnails and Shorts are the biggest risk on iPhone.</p>
+      <ol class="steps" data-group="youtube">
+        <li><input type="checkbox"><span>Use <b>youtube.com in Orion</b> with the extension (Layer 1), at least for Home and Shorts.</span></li>
+        <li><input type="checkbox"><span>In the app, avoid the <b>Shorts</b> tab until you've watched it. Long-press any spoiler video → <b>Don't recommend channel</b>.</span></li>
+        <li><input type="checkbox"><span>Turn off notifications from movie-news and Marvel channels: Subscriptions → All → tap the 🔔 → <b>None</b>.</span></li>
+      </ol>
+    </div>
+
+    <!-- Reddit -->
+    <div class="card">
+      <h3><span class="ic" style="background:#ff4500;color:#fff">r/</span>Reddit: mute the spoiler subs</h3>
+      <p class="what">Reddit can't mute words, but it can mute whole communities so they never show up in Home or Popular.</p>
+      <ol class="steps" data-group="reddit">
+        <li><input type="checkbox"><span>Tap each community below to open it, then tap <span class="path">•••</span> → <b>Mute community</b>. Leave any you've joined.</span></li>
+      </ol>
+      <div class="chips" data-list="reddit"></div>
+    </div>
+
+    <!-- System -->
+    <div class="card">
+      <h3><span class="ic" style="background:#1f2937;color:#e5e7eb"></span>iPhone settings</h3>
+      <p class="what">Notifications and widgets can spoil the movie before you even open an app.</p>
+      <ol class="steps" data-group="system">
+        <li><input type="checkbox"><span><span class="path">Settings</span> → <span class="path">Notifications</span>: switch off news apps (Apple News, Google, Flipboard and so on) until you've watched it.</span></li>
+        <li><input type="checkbox"><span>Google app Discover feed: on any Doomsday story tap <span class="path">⋮</span> → <b>Don't show content from…</b> or <b>Not interested in "Avengers"</b>.</span></li>
+        <li><input type="checkbox"><span>Remove news widgets from your Home Screen and the Today View for a few days.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="compare">
+    <h2>How much protection is that?</h2>
+    <p class="sub">An honest comparison with the Android app, which covers spoilers inside the apps themselves.</p>
+    <div class="score">
+      <div>Android app (Doomsday Shield)</div><div class="r">Strongest</div>
+      <div>iPhone: Orion + extension, for X / YouTube / Reddit websites</div><div class="r">Strong</div>
+      <div>iPhone: X muted words</div><div class="r">Strong</div>
+      <div>iPhone: TikTok keyword filters</div><div class="r">Good</div>
+      <div>iPhone: Threads Hidden Words</div><div class="r">Good</div>
+      <div>iPhone: Instagram filters</div><div class="r mid">Partial</div>
+      <div>iPhone: YouTube app</div><div class="r mid">Weak: use Orion</div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>Questions</h2>
+    <details><summary>Why can't you just make an iPhone app?</summary><p>On Android, an app can use the Accessibility permission to read what other apps show and draw over them, which is how Doomsday Shield works there. iOS doesn't allow that for any App Store app, so no iPhone app can cover spoilers inside Instagram or TikTok. Any app claiming to do so can't actually see those apps.</p></details>
+    <details><summary>What about Safari?</summary><p>Safari can run extensions, but they have to be packaged and published through Apple's App Store, which needs a Mac, a paid developer account and Apple's review. A Safari version may come later. Until then, Orion runs the same extension today.</p></details>
+    <details><summary>Is Orion safe?</summary><p>Orion is made by Kagi and is marketed as a zero-telemetry browser. Doomsday Shield itself makes no network requests and collects nothing, the same as on desktop. You can read <a href="privacy.html">our privacy policy</a>.</p></details>
+    <details><summary>How do I undo all this after the movie?</summary><p>Turn the extension off in Orion, and delete the words from X Muted words, TikTok Filter keywords, Threads and Instagram Hidden Words. Unmute the Reddit communities. If you set the X mutes to a fixed duration, they expire on their own.</p></details>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p><a href="./">Doomsday Shield</a> · <a href="privacy.html">Privacy</a> · <a href="https://github.com/Alxthms2/Doomsday_shield">Source code</a> · <a href="https://github.com/Alxthms2/Doomsday_shield/issues">Suggest a word</a></p>
+    <p>Fan-made and not affiliated with Marvel Studios, Disney, Apple, Kagi, X, TikTok, Meta, YouTube or Reddit. App menus change between versions. If a step doesn't match your screen, search for the setting's name in the app's settings.</p>
+  </div>
+</footer>
+<div class="toast" id="toast">Copied</div>
+
+<script>
+(function(){
+  var LISTS = {
+    x: ["doomsday","#AvengersDoomsday","doctor doom","dr doom","von doom","avengers 5","doomsday spoilers","doomsday leak","post credit scene"],
+    tiktok: ["avengers doomsday","doomsday","avengersdoomsday","doctor doom","doomsday spoilers","doomsday leak","doomsday ending","marvel spoilers","avengers 5"],
+    instagram: ["#avengersdoomsday","#doomsday","#doctordoom","#doomsdayspoilers","#marvelspoilers","#avengers5","avengers doomsday","doomsday spoilers","doctor doom"],
+    threads: ["avengers doomsday","doomsday","doctor doom","dr doom","doomsday spoilers","avengersdoomsday","avengers 5"],
+    reddit: ["r/marvelstudios","r/MarvelStudiosSpoilers","r/MCU","r/Marvel","r/marvelmemes","r/comicbookmovies","r/boxoffice","r/movies"]
+  };
+
+  var toast = document.getElementById('toast'), tt;
+  function showToast(msg){ toast.textContent = msg; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(function(){toast.classList.remove('on')}, 1300); }
+  function copy(text){
+    function fallback(){ var ta=document.createElement('textarea'); ta.value=text; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy')}catch(e){} document.body.removeChild(ta); }
+    try { if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).catch(fallback); } else { fallback(); } } catch(e){ fallback(); }
+  }
+
+  document.querySelectorAll('.chips[data-list]').forEach(function(box){
+    var key = box.getAttribute('data-list');
+    (LISTS[key]||[]).forEach(function(w){
+      var b = document.createElement('button'); b.className = 'chip'; b.type = 'button'; b.textContent = w;
+      b.addEventListener('click', function(){
+        if (key === 'reddit') { window.open('https://www.reddit.com/' + w + '/', '_blank', 'noopener'); return; }
+        copy(w); b.classList.add('copied'); showToast('Copied "' + w + '"');
+      });
+      box.appendChild(b);
+    });
+  });
+  document.querySelectorAll('[data-copyall]').forEach(function(btn){
+    btn.addEventListener('click', function(){ var k = btn.getAttribute('data-copyall'); copy(LISTS[k].join(', ')); showToast('Copied ' + LISTS[k].length + ' words'); });
+  });
+
+  // Checklist progress, remembered on this device only
+  var KEY = 'dsb-ios-kit-v1', saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e) { saved = {}; }
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.steps input[type=checkbox]'));
+  boxes.forEach(function(cb, i){
+    var id = cb.closest('ol').getAttribute('data-group') + '-' + i;
+    cb.checked = !!saved[id];
+    cb.closest('li').classList.toggle('done', cb.checked);
+    cb.addEventListener('change', function(){
+      saved[id] = cb.checked; cb.closest('li').classList.toggle('done', cb.checked);
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e) {}
+      update();
+    });
+  });
+  function update(){
+    var done = boxes.filter(function(b){return b.checked}).length, p = Math.round(done / boxes.length * 100);
+    document.getElementById('bar').style.width = p + '%';
+    document.getElementById('pct').textContent = p + '%';
+  }
+  update();
+})();
+</script>
+</body>
+</html>

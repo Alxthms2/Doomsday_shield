@@ -17,6 +17,12 @@ TikTok, Facebook, Threads, Reddit, the Google app and Chrome.
 - 📤 **Share with friends** button.
 - 🛡 In-app **Privacy** section, with links to the privacy policy and source code.
 
+### iPhone
+There's no iPhone app (iOS doesn't allow one), but the new **iPhone Spoiler Kit** runs this extension in the
+Orion browser and gives you copy-paste mute lists for X, TikTok, Instagram, Threads and Reddit:
+https://alxthms2.github.io/Doomsday_shield/ios.html
+`doomsday-shield-extension.xpi` is the same extension as the zip, for browsers that want an .xpi file.
+
 ### Privacy in one line
 No internet permission, no data collected, nothing stored except a counter, and the code is open.
 Full policy: https://alxthms2.github.io/Doomsday_shield/privacy.html

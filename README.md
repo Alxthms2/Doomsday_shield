@@ -4,7 +4,7 @@
 you see them.** Free, open source, and fully offline.
 
 **[⬇ Download for Android (APK)](https://github.com/Alxthms2/Doomsday_shield/releases/latest/download/doomsday-shield.apk)** ·
-**[Browser extension (zip)](https://github.com/Alxthms2/Doomsday_shield/releases/latest/download/doomsday-shield-extension.zip)** ·
+**[Browser extension (zip)](https://github.com/Alxthms2/Doomsday_shield/releases/download/extension-latest/doomsday-shield-extension.zip)** ·
 **[Website](https://alxthms2.github.io/Doomsday_shield/)** ·
 **[Privacy policy](PRIVACY.md)**
 
@@ -64,9 +64,21 @@ no internet permission, whatever it sees stays on your phone.
    and Samsung can otherwise stop the shield in the background.
 5. Optional: add the **Spoiler shield** tile to Quick Settings.
 
+## iPhone / iPad
+
+iOS doesn't let any app see or cover what other apps show, so there is no iPhone version of
+the Android app. The **[iPhone Spoiler Kit](https://alxthms2.github.io/Doomsday_shield/ios.html)**
+gets you close:
+1. **Orion browser:** Kagi's free iOS browser can install this extension from a file
+   (••• → Extensions → + → Install from file). Use X, YouTube and Reddit there.
+2. **In-app filters:** the kit has ready-made word lists for X Muted words, TikTok Filter
+   keywords, Threads and Instagram Hidden Words, plus a list of spoiler subreddits to mute.
+
+A native Safari version needs a Mac and an Apple Developer account. See `scripts/build-safari.sh`.
+
 ## Install: browser extension (Chrome, Edge, Brave)
 
-1. Download and unzip **[doomsday-shield-extension.zip](https://github.com/Alxthms2/Doomsday_shield/releases/latest/download/doomsday-shield-extension.zip)**.
+1. Download and unzip **[doomsday-shield-extension.zip](https://github.com/Alxthms2/Doomsday_shield/releases/download/extension-latest/doomsday-shield-extension.zip)**.
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Click **Load unpacked** and pick the unzipped folder.
 
@@ -87,8 +99,8 @@ Official APK signing certificate (SHA-256):
 - The app only sees **text**. A spoiler that's purely visual, with no caption, title or label,
   can't be detected.
 - On a fast fling, a cover can trail behind its post by a frame.
-- iPhone isn't possible: iOS doesn't let any app see or cover other apps. On iPhone, use the
-  websites in Safari, or a desktop browser with the extension.
+- There's no iPhone app: iOS doesn't let any app see or cover other apps. Use the
+  [iPhone Spoiler Kit](https://alxthms2.github.io/Doomsday_shield/ios.html) instead.
 
 ## Build it yourself
 
