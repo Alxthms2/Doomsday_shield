@@ -1,59 +1,116 @@
-# Doomsday Shield for Android
+# 🛡 Doomsday Shield
 
-This app covers Avengers: Doomsday spoilers **inside the real apps**: Instagram (feed, Reels,
-Stories), X, YouTube (including Shorts), TikTok, Facebook, Threads, Reddit, the Google app and
-Discover feed, and Chrome. You can also turn it on for WhatsApp, Telegram and Snapchat.
+**Block Avengers: Doomsday spoilers on Instagram, X, YouTube Shorts, TikTok and the web, before
+you see them.** Free, open source, and fully offline.
 
-## How it works
-- An Accessibility Service reads the text each chosen app shows on screen: captions, titles,
-  tweet text and the labels on video cards. This happens only in the phone's memory.
-- A post, card, comment or reel that matches gets a dark green cover drawn over it. Covers use
-  `TYPE_ACCESSIBILITY_OVERLAY`, so the app doesn't need the "draw over other apps" permission.
-- **Tap** a cover to reveal that one item.
-- **Swipe** on a cover and the app replays your swipe on the app underneath with
-  `dispatchGesture`, so scrolling keeps working.
-- A matching Reel or Short fills the screen with a cover. Swipe up to skip it.
-- The matching rules are the same as the browser extension's (Light, Balanced or Strict, plus
-  your own words). They're in `Terms.kt`.
-- The app has no internet permission and no dependencies. It's plain Android and Kotlin.
+**[⬇ Download for Android (APK)](https://github.com/Alxthms2/Doomsday_shield/releases/latest/download/doomsday-shield.apk)** ·
+**[Browser extension (zip)](https://github.com/Alxthms2/Doomsday_shield/releases/latest/download/doomsday-shield-extension.zip)** ·
+**[Website](https://alxthms2.github.io/Doomsday_shield/)** ·
+**[Privacy policy](PRIVACY.md)**
 
-## Get an APK (no Android Studio needed)
-1. Push this folder to a new GitHub repo.
-2. GitHub then runs **Actions → Build APK** automatically. You can also start it by hand with
-   "Run workflow".
-3. Download the `doomsday-shield-apk` artifact when it finishes, and unzip it to get `app-debug.apk`.
-4. Send the APK to your phone and install it. You'll need to allow installing from unknown sources.
+---
 
-## Or build locally
-Open the folder in Android Studio (Ladybug or newer) and press Run.
-You can also build from the command line with `./gradlew assembleDebug`.
+## What it does
 
-## Turning it on
-1. Open Doomsday Shield, tap **Turn on the shield**, then agree to the disclosure.
-2. In Accessibility, find Doomsday Shield. It may be under "Downloaded apps" or "Installed
-   apps". Turn it on.
-3. **The switch is greyed out?** Android 13 and later restricts sideloaded apps. Go to
-   Settings › Apps › Doomsday Shield › ⋮ › **Allow restricted settings**, then try step 2 again.
-4. On Xiaomi, Oppo, Vivo and Samsung, the battery saver can turn off accessibility services. Set
-   Battery for Doomsday Shield to "Unrestricted" or "No restrictions".
+| | Android app | Browser extension |
+|---|---|---|
+| Where | Inside the real Instagram, X, YouTube (incl. Shorts), TikTok, Facebook, Threads, Reddit, Google/Discover and Chrome apps. WhatsApp, Telegram and Snapchat are opt-in | X, YouTube, Reddit, Instagram, Facebook, Threads, TikTok, Bluesky, Google/Bing/DDG, IMDb, plus any other site |
+| How | A dark cover over spoiler posts, comments and Reels/Shorts | A frosted blur over spoiler posts, results and paragraphs |
+| Reveal | Tap the cover | Click the blur |
+| Scrolling | Swipe on a cover and the app passes the swipe through | Works as normal |
+
+- **3 strengths:**
+  - **Light:** only obvious spoilers (leaks, deaths, cameos, endings).
+  - **Balanced (default):** any mention of the movie.
+  - **Strict:** cast and character names too.
+- **Your own words:** add anything else you want blocked.
+- **Quick Settings tile** to turn it on or off in one swipe, and **Pause 1 hour**.
+- **Spoilers-blocked counter.** Only the number is stored.
+- An **"I've watched it"** button turns everything off.
+
+## 🔒 Privacy: the short version
+
+Doomsday Shield **can't** spy on you, and it's built that way on purpose:
+
+1. **No internet permission.** The app can't send anything anywhere. Android enforces this, and you
+   can see it in Settings → Apps → Doomsday Shield → Permissions.
+2. **Android limits which apps it sees.** It only gets events from the apps you tick. Banking,
+   email and password apps are never visible to it.
+3. **It never reads text boxes or passwords.** Those are skipped in code.
+4. **It stores nothing about you.** Only your settings and a single "spoilers blocked" number. Backups
+   are off.
+5. **Zero third-party code.** No SDKs, ads, analytics or crash reporters. The app has no
+   dependencies beyond Android itself.
+6. **Open source and built in public.** Every release is built by GitHub Actions from this exact
+   code, with SHA-256 checksums.
+
+Full details: **[PRIVACY.md](PRIVACY.md)**
+
+### Why does Android show a scary warning?
+Android shows the same warning for **every** app that uses the Accessibility permission. It's the
+only way an app can see what's on screen inside other apps, which it needs in order to cover
+spoilers. Spoiler blockers, Reels blockers and screen-time apps all use it. Because this app has
+no internet permission, whatever it sees stays on your phone.
+
+## Install: Android
+
+1. Download **[doomsday-shield.apk](https://github.com/Alxthms2/Doomsday_shield/releases/latest/download/doomsday-shield.apk)** on your phone and open it. Allow "Install unknown apps" if asked.
+2. Open **Doomsday Shield**, tap **Turn on the shield**, read the disclosure, and tap **I agree**.
+3. In Accessibility, open **Downloaded apps → Doomsday Shield** and switch it **on**.
+   - **Switch greyed out?** That happens on Android 13 and later for apps installed outside the
+     Play Store. Go to Settings → Apps → Doomsday Shield → ⋮ → **Allow restricted settings**, then
+     try again.
+4. Recommended: Settings → Apps → Doomsday Shield → Battery → **Unrestricted**. Xiaomi, Oppo, Vivo
+   and Samsung can otherwise stop the shield in the background.
+5. Optional: add the **Spoiler shield** tile to Quick Settings.
+
+## Install: browser extension (Chrome, Edge, Brave)
+
+1. Download and unzip **[doomsday-shield-extension.zip](https://github.com/Alxthms2/Doomsday_shield/releases/latest/download/doomsday-shield-extension.zip)**.
+2. Open `chrome://extensions` and turn on **Developer mode**.
+3. Click **Load unpacked** and pick the unzipped folder.
+
+Firefox, including Firefox for Android, is supported from the same code.
+
+## Verify a download
+
+Every release includes `SHA256SUMS.txt`, which lists the checksum of each file and the APK's
+signing certificate.
+```bash
+sha256sum doomsday-shield.apk   # compare with SHA256SUMS.txt
+```
+Official APK signing certificate (SHA-256):
+`B7:AE:BB:9C:17:E9:DC:6E:FE:BE:7B:4C:69:2C:9F:6B:87:31:92:B9:FF:6F:1E:6C:7F:A6:C1:BA:5F:05:30:92`
 
 ## Known limits
-- The app only sees text. A video's *visual* spoiler with no caption, title or label can't be
-  detected. On Reels and Shorts, captions and on-screen labels usually give them away.
-- Covers are redrawn about every 30–90 ms while you scroll. On a fast fling a cover can trail
-  the post by a frame or two.
-- Instagram splits a feed post into rows. When a caption matches, the 2 rows above it (the media
-  and the header) are covered as well.
-- iOS can't be supported. Apple doesn't let any app read or cover other apps' content. On an
-  iPhone the only option is the Safari/web version of these sites.
 
-## Publishing on Google Play
-This app is **not** an accessibility tool under Play's definition, so you'll need to:
-- Keep the in-app disclosure that's shown before the settings open. It's already built in.
-- Fill in the **Accessibility API declaration** in Play Console (App content), including a short
-  video that shows the disclosure and the feature.
-- Expect a slower review. Similar apps that cover Reels and Shorts are on Play under the same
-  rules.
+- The app only sees **text**. A spoiler that's purely visual, with no caption, title or label,
+  can't be detected.
+- On a fast fling, a cover can trail behind its post by a frame.
+- iPhone isn't possible: iOS doesn't let any app see or cover other apps. On iPhone, use the
+  websites in Safari, or a desktop browser with the extension.
 
-Package name: `com.doomsdayshield.app`. Change `applicationId` before you publish if you want
-your own.
+## Build it yourself
+
+```bash
+./gradlew assembleDebug        # Android: app/build/outputs/apk/debug/app-debug.apk
+```
+The extension is the `extension/` folder: load it unpacked.
+
+## Project layout
+
+```
+app/src/main/java/.../ShieldService.kt   what's read and how covers work
+app/src/main/java/.../Terms.kt           spoiler matching rules
+app/src/main/res/xml/shield_service.xml  which apps Android lets it see
+app/src/main/AndroidManifest.xml         no internet permission
+extension/                               browser extension
+docs/                                    website + privacy page (GitHub Pages)
+```
+
+## License
+
+MIT. See [LICENSE](LICENSE).
+
+_Fan-made, and not affiliated with Marvel Studios or Disney. "Avengers" and "Doctor Doom" are
+trademarks of their respective owners._

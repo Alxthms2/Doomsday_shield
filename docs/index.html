@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doomsday Shield: block Avengers: Doomsday spoilers</title>
+<meta name="description" content="Free, open-source spoiler blocker for Avengers: Doomsday. Covers spoilers inside Instagram, X, YouTube Shorts and TikTok on Android, plus a browser extension. No internet permission, no data collected.">
+<link rel="icon" href="favicon.png">
+<link rel="canonical" href="https://alxthms2.github.io/Doomsday_shield/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Doomsday Shield: don't let the internet spoil Doomsday">
+<meta property="og:description" content="Covers Avengers: Doomsday spoilers inside Instagram, X, YouTube Shorts & TikTok. Free, open source, zero data collected.">
+<meta property="og:url" content="https://alxthms2.github.io/Doomsday_shield/">
+<meta property="og:image" content="https://alxthms2.github.io/Doomsday_shield/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Doomsday Shield: don't let the internet spoil Doomsday">
+<meta name="twitter:description" content="Covers Avengers: Doomsday spoilers inside Instagram, X, YouTube Shorts & TikTok. Free, open source, zero data collected.">
+<meta name="twitter:image" content="https://alxthms2.github.io/Doomsday_shield/og.jpg">
+<meta name="theme-color" content="#0b0f0d">
+<style>
+  :root{--bg:#0b0f0d;--panel:#111915;--line:#1f2b24;--text:#e6f4ea;--muted:#8aa596;--green:#4ade80;--green-d:#16a34a;--amber:#fbbf24}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:var(--green)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.01em;color:var(--text);text-decoration:none}
+  .brand img{width:34px;height:34px}
+  nav .links a{color:var(--muted);text-decoration:none;margin-left:22px;font-size:15px}
+  nav .links a:hover{color:var(--text)}
+  .hero{position:relative;text-align:center;padding:64px 0 36px}
+  .hero::before{content:"";position:absolute;inset:-40px 0 auto;height:520px;background:radial-gradient(60% 60% at 50% 0%,rgba(74,222,128,.18),transparent 70%);pointer-events:none;z-index:-1}
+  .pill{display:inline-flex;gap:8px;align-items:center;border:1px solid #24432f;background:#10201a;color:#bbf7d0;border-radius:99px;padding:6px 14px;font-size:13px;font-weight:600}
+  .pill i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+  h1{font-size:clamp(36px,6vw,64px);line-height:1.05;margin:22px auto 16px;max-width:860px;letter-spacing:-.02em}
+  h1 em{font-style:normal;color:var(--green)}
+  .lead{font-size:clamp(17px,2.2vw,20px);color:var(--muted);max-width:680px;margin:0 auto}
+  .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:30px 0 14px}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:14px;font-weight:700;text-decoration:none;font-size:16px;transition:transform .12s ease,background .12s ease}
+  .btn:hover{transform:translateY(-1px)}
+  .btn.primary{background:var(--green-d);color:#fff;box-shadow:0 10px 30px rgba(22,163,74,.35)}
+  .btn.primary:hover{background:#15803d}
+  .btn.ghost{border:1px solid #2f3a33;color:var(--text)}
+  .btn.ghost:hover{border-color:var(--green)}
+  .btn svg{width:20px;height:20px}
+  .trust{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;color:var(--muted);font-size:14px}
+  .trust span::before{content:"✓ ";color:var(--green);font-weight:800}
+  .countdown{display:inline-flex;gap:18px;margin-top:28px;padding:12px 22px;border:1px solid var(--line);background:var(--panel);border-radius:16px}
+  .countdown div{text-align:center;min-width:54px}
+  .countdown b{display:block;font-size:26px;color:var(--green);font-variant-numeric:tabular-nums;line-height:1.1}
+  .countdown span{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+  .cd-label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:24px}
+.mock-wrap{position:relative;margin:44px auto 0;max-width:1180px;overflow:hidden}
+.mock{width:1180px;display:flex;gap:34px;justify-content:center;align-items:flex-start;transform-origin:top left;font-family:Roboto,"Segoe UI",system-ui,sans-serif;text-align:left}
+.mock *{box-sizing:border-box}
+.mock .m-col{display:flex;flex-direction:column;align-items:center;gap:14px}
+.mock .m-cap{font:600 15px/1.3 system-ui;color:#e6f4ea;text-align:center;max-width:340px}
+.mock .m-cap span{display:block;font-weight:400;font-size:13px;color:#8aa596;margin-top:2px}
+.mock .m-phone{width:360px;height:760px;border-radius:38px;background:#111;padding:10px;box-shadow:0 24px 60px #0008,0 0 0 1px #2a3a30}
+.mock .m-screen{width:100%;height:100%;border-radius:30px;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.mock .m-sb{height:28px;display:flex;justify-content:space-between;align-items:center;padding:0 20px;font-size:12px;font-weight:600;flex:none}
+.mock /* settings */
+  .m-app{background:#0B0F0D;color:#E6F4EA}
+.mock .m-app .m-body{padding:6px 14px;overflow:hidden;flex:1}
+.mock .m-hdr{display:flex;align-items:center;gap:12px;margin:6px 0 14px}
+.mock .m-hdr img{width:46px;height:46px;border-radius:12px}
+.mock .m-hdr h1{margin:0;font-size:19px}
+.mock .m-hdr p{margin:0;color:#4ADE80;font-weight:700;font-size:13px}
+.mock .m-sw{margin-left:auto;width:40px;height:22px;border-radius:99px;background:#16A34A;position:relative}
+.mock .m-sw::after{content:"";position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff}
+.mock .m-card{background:#121915;border:1px solid #1F2B24;border-radius:16px;padding:13px 14px;margin-bottom:10px}
+.mock .m-ct{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8AA596;margin-bottom:7px}
+.mock .m-cd{color:#4ADE80;font-size:23px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+.mock .m-r{display:flex;align-items:center;gap:10px;font-size:14px;padding:4px 0}
+.mock .m-rb{width:18px;height:18px;border-radius:50%;border:2px solid #16A34A;display:grid;place-items:center}
+.mock .m-rb.m-on::after{content:"";width:8px;height:8px;border-radius:50%;background:#16A34A}
+.mock .m-hint{color:#8AA596;font-size:12.5px;margin-top:4px}
+.mock .m-cb{width:17px;height:17px;border-radius:3px;background:#16A34A;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:900}
+.mock .m-cb.m-off{background:none;border:2px solid #4b5563}
+.mock .m-btn{background:#16A34A;color:#fff;text-align:center;border-radius:12px;padding:12px;font-weight:700;font-size:14px;margin-bottom:10px}
+.mock /* feed */
+  .m-feed{background:#fff;color:#0f1419}
+.mock .m-topbar{height:46px;border-bottom:1px solid #eff3f4;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;flex:none}
+.mock .m-tabs{display:flex;border-bottom:1px solid #eff3f4;font-size:14px;flex:none}
+.mock .m-tabs div{flex:1;text-align:center;padding:11px 0;color:#536471}
+.mock .m-tabs .m-a{color:#0f1419;font-weight:700;box-shadow:inset 0 -3px #1d9bf0}
+.mock .m-post{display:flex;gap:10px;padding:12px 14px;border-bottom:1px solid #eff3f4;position:relative}
+.mock .m-av{width:38px;height:38px;border-radius:50%;flex:none}
+.mock .m-pn{font-size:14px}
+.mock .m-pn b{margin-right:4px}
+.mock .m-pn span{color:#536471}
+.mock .m-pt{font-size:14.5px;line-height:1.35;margin-top:2px}
+.mock .m-pi{margin-top:8px;height:120px;border-radius:14px;background:linear-gradient(135deg,#f6d365,#fda085)}
+.mock .m-acts{display:flex;justify-content:space-between;color:#536471;font-size:12px;margin-top:8px;padding-right:30px}
+.mock /* cover (matches ShieldService.m-makeCover) */
+  .m-cover{position:absolute;inset:0;background:rgba(11,20,15,.97);border:1px solid rgba(74,222,128,.67);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6px 12px;z-index:5}
+.mock .m-cover .m-t{color:#86EFAC;font-weight:700;font-size:13px;letter-spacing:.06em}
+.mock .m-cover .m-s{color:rgba(230,244,234,.8);font-size:12px;margin-top:4px}
+.mock .m-finger{position:absolute;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.35);border:2px solid #fff;z-index:9;box-shadow:0 0 0 6px rgba(255,255,255,.15)}
+.mock /* shorts */
+  .m-shorts{background:#000;color:#fff}
+.mock .m-shorts .m-vid{position:absolute;inset:0;background:linear-gradient(160deg,#3a1c71,#d76d77 60%,#ffaf7b)}
+.mock .m-shorts .m-cover{border-radius:0;border:none;inset:0;background:rgba(11,20,15,.97)}
+.mock .m-shorts .m-cover .m-t{font-size:18px}
+.mock .m-shorts .m-cover .m-s{font-size:14px;line-height:1.5;margin-top:10px}
+.mock .m-big{width:72px;height:72px;margin-bottom:14px;color:#4ADE80}
+.mock .m-swipe{margin-top:26px;display:flex;flex-direction:column;align-items:center;color:#4ADE80;font-size:12px;letter-spacing:.1em;text-transform:uppercase;gap:4px}
+.mock .m-nav{position:absolute;bottom:0;left:0;right:0;height:52px;background:#000;display:flex;justify-content:space-around;align-items:center;font-size:11px;color:#aaa;z-index:6}
+  @media (max-width:760px){.mock-wrap{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}.mock .m-col{scroll-snap-align:center}}
+  section{padding:64px 0;border-top:1px solid #141c17}
+  h2{font-size:clamp(26px,3.6vw,38px);margin:0 0 10px;letter-spacing:-.01em}
+  .sub{color:var(--muted);margin:0 0 32px;max-width:700px}
+  .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
+  .card h3{margin:0 0 6px;font-size:18px}
+  .card p{margin:0;color:var(--muted);font-size:15px}
+  .num{width:34px;height:34px;border-radius:10px;background:#16231b;border:1px solid #24432f;color:var(--green);display:grid;place-items:center;font-weight:800;margin-bottom:12px}
+  .privacy{background:linear-gradient(180deg,#0f1a14,var(--bg))}
+  .checks{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  .check{display:flex;gap:14px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .check .ic{flex:none;width:36px;height:36px;border-radius:10px;background:rgba(74,222,128,.12);display:grid;place-items:center;color:var(--green)}
+  .check .ic svg{width:20px;height:20px}
+  .check b{display:block;margin-bottom:2px}
+  .check p{margin:0;color:var(--muted);font-size:14.5px}
+  .tabs{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:18px}
+  .tabs button{background:none;border:0;color:var(--muted);font:600 15px/1 inherit;font-family:inherit;padding:10px 16px;border-radius:9px;cursor:pointer}
+  .tabs button.on{background:var(--green-d);color:#fff}
+  .steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px;max-width:820px}
+  .steps li{counter-increment:s;position:relative;padding:14px 16px 14px 56px;background:var(--panel);border:1px solid var(--line);border-radius:14px;color:var(--text)}
+  .steps li::before{content:counter(s);position:absolute;left:16px;top:13px;width:26px;height:26px;border-radius:8px;background:#16231b;color:var(--green);font-weight:800;display:grid;place-items:center;font-size:14px}
+  .steps .note{display:block;color:var(--amber);font-size:14px;margin-top:4px}
+  code{background:#0f1612;border:1px solid var(--line);padding:1px 6px;border-radius:6px;font-size:.92em}
+  details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px;max-width:860px}
+  summary{cursor:pointer;font-weight:700;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";float:right;color:var(--green);font-weight:800}
+  details[open] summary::after{content:"–"}
+  details p{color:var(--muted);margin:10px 0 0}
+  footer{border-top:1px solid #141c17;padding:30px 0 44px;color:var(--muted);font-size:13.5px;text-align:center}
+  footer a{color:var(--muted)}
+  .hide{display:none}
+  @media (max-width:640px){nav .links a:not(.gh){display:none}.countdown{gap:10px;padding:10px 14px}.countdown b{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="brand" href="#"><img src="icon.png" alt="">Doomsday Shield</a>
+    <div class="links">
+      <a href="#how">How it works</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#install">Install</a>
+      <a class="gh" href="https://github.com/Alxthms2/Doomsday_shield">GitHub</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <span class="pill"><i></i>Free · Open source · No data collected</span>
+    <h1>Don't let the internet <em>spoil Doomsday.</em></h1>
+    <p class="lead">Doomsday Shield covers Avengers: Doomsday spoilers <b>inside</b> Instagram, X, YouTube Shorts and TikTok on Android, and blurs them on every website in your browser.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/Alxthms2/Doomsday_shield/releases/latest/download/doomsday-shield.apk">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18a.38.38 0 00-.66-.38l-1.87 3.22a11.5 11.5 0 00-9.82 0L5.22 5.92a.38.38 0 10-.66.38L6.4 9.48A10.8 10.8 0 001 18h22a10.8 10.8 0 00-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/></svg>
+        Download for Android
+      </a>
+      <a class="btn ghost" href="https://github.com/Alxthms2/Doomsday_shield/releases/latest/download/doomsday-shield-extension.zip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg>
+        Browser extension
+      </a>
+    </div>
+    <div class="trust"><span>No internet permission</span><span>Nothing stored</span><span>No ads or trackers</span><span>Open source</span></div>
+    <div class="cd-label" id="cdLabel">Theatrical release · Dec 18, 2026</div>
+    <div class="countdown" id="cd"><div><b id="d">–</b><span>days</span></div><div><b id="h">–</b><span>hrs</span></div><div><b id="m">–</b><span>min</span></div><div><b id="s">–</b><span>sec</span></div></div>
+    <div class="mock-wrap"><div class="mock" id="mock">
+
+<!-- 1. Settings -->
+<div class="m-col">
+<div class="m-phone"><div class="m-screen m-app">
+  <div class="m-sb"><span>9:41</span><span>▂▄▆ 🔋</span></div>
+  <div class="m-body">
+    <div class="m-hdr"><img src="icon.png"><div><h1>Doomsday Shield</h1><p>Protection on</p></div><div class="m-sw"></div></div>
+    <div class="m-btn">Accessibility settings</div>
+    <div class="m-card"><div class="m-ct" style="text-align:center">Theatrical release · Dec 18, 2026</div><div class="m-cd">5 days  14 hrs  12 min</div></div>
+    <div class="m-card"><div class="m-ct">Shield strength</div>
+      <div class="m-r"><div class="m-rb"></div>Light</div>
+      <div class="m-r"><div class="m-rb m-on"></div>Balanced (recommended)</div>
+      <div class="m-r"><div class="m-rb"></div>Strict</div>
+      <div class="m-hint">Covers anything clearly about Avengers: Doomsday or Doctor Doom.</div></div>
+    <div class="m-card"><div class="m-ct">Apps to protect</div>
+      <div class="m-r"><div class="m-cb">✓</div>Instagram (feed, Reels, Stories)</div>
+      <div class="m-r"><div class="m-cb">✓</div>X / Twitter</div>
+      <div class="m-r"><div class="m-cb">✓</div>YouTube (incl. Shorts)</div>
+      <div class="m-r"><div class="m-cb">✓</div>TikTok</div>
+      <div class="m-r"><div class="m-cb">✓</div>Facebook</div>
+      <div class="m-r"><div class="m-cb m-off"></div>WhatsApp (status &amp; chats)</div></div>
+  </div>
+</div></div>
+<div class="m-cap">Settings<span>Strength, apps, extra words, countdown</span></div>
+</div>
+
+<!-- 2. Feed -->
+<div class="m-col">
+<div class="m-phone"><div class="m-screen m-feed">
+  <div class="m-sb"><span>9:41</span><span>▂▄▆ 🔋</span></div>
+  <div class="m-topbar">Home</div>
+  <div class="m-tabs"><div class="m-a">For you</div><div>Following</div></div>
+  <div class="m-post"><div class="m-av" style="background:#c4b5fd"></div><div style="flex:1"><div class="m-pn"><b>Anna Cooks</b><span>@chefanna · 2h</span></div><div class="m-pt">Sourdough attempt #14 and the crumb is finally right 🍞</div><div class="m-acts"><span>💬 12</span><span>🔁 4</span><span>♡ 210</span></div></div></div>
+  <div class="m-post" style="height:178px"><div class="m-cover"><div class="m-t">🛡  DOOMSDAY SPOILER SHIELDED</div><div class="m-s">Matched “avengers: doomsday”  ·  tap to reveal</div></div></div>
+  <div class="m-post"><div class="m-av" style="background:#93c5fd"></div><div style="flex:1"><div class="m-pn"><b>devlog</b><span>@devlog · 4h</span></div><div class="m-pt">Shipped dark mode for the dashboard. Next up: keyboard shortcuts.</div><div class="m-acts"><span>💬 3</span><span>🔁 1</span><span>♡ 48</span></div></div></div>
+  <div class="m-post" style="height:96px"><div class="m-cover"><div class="m-t">🛡  DOOMSDAY SPOILER SHIELDED</div><div class="m-s">Matched “doctor doom”  ·  tap to reveal</div></div></div>
+  <div class="m-post"><div class="m-av" style="background:#86efac"></div><div style="flex:1"><div class="m-pn"><b>Weekend Hikes</b><span>@trails · 5h</span></div><div class="m-pt">Sunrise from the ridge this morning.</div><div class="m-pi"></div></div></div>
+  <div class="m-finger" style="left:250px;top:330px"></div>
+</div></div>
+<div class="m-cap">Feed (X, Instagram, YouTube…)<span>Spoiler posts covered · tap to reveal · swipe still scrolls</span></div>
+</div>
+
+<!-- 3. Shorts / Reels -->
+<div class="m-col">
+<div class="m-phone"><div class="m-screen m-shorts">
+  <div class="m-vid"></div>
+  <div class="m-cover">
+    <svg class="m-big" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+    <div class="m-t">🛡  SPOILER VIDEO SHIELDED</div>
+    <div class="m-s">Matched “#avengersdoomsday”<br><br>Swipe up to skip  ·  tap to watch anyway</div>
+    <div class="m-swipe"><span style="font-size:22px">⌃</span>swipe up</div>
+  </div>
+  <div class="m-nav"><span>Home</span><span>Shorts</span><span>＋</span><span>Subs</span><span>You</span></div>
+</div></div>
+<div class="m-cap">Reels / Shorts / TikTok<span>Matching video fills the screen · swipe up to skip</span></div>
+</div>
+
+</div></div>
+  </header>
+</div>
+
+<section id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="sub">Spoilers usually show up in captions, titles and comments before you can scroll past. Doomsday Shield reads that text the moment it appears and covers the post before you can read it.</p>
+    <div class="grid">
+      <div class="card"><div class="num">1</div><h3>Spots it</h3><p>Matches “Avengers: Doomsday”, #AvengersDoomsday, Doctor Doom, leaks, cameos, endings and your own words. Choose from 3 strengths.</p></div>
+      <div class="card"><div class="num">2</div><h3>Covers it</h3><p>A dark cover goes over the post, comment or video card. A spoiler Reel or Short gets a full-screen cover. Swipe up to skip it.</p></div>
+      <div class="card"><div class="num">3</div><h3>You stay in control</h3><p>Tap to reveal a post. Swipe on a cover and the feed still scrolls. Pause it for an hour, or flip it off from Quick Settings.</p></div>
+      <div class="card"><div class="num">✓</div><h3>Seen the movie?</h3><p>Tap “I've watched it” and the shield turns off. Your counter shows how many spoilers it caught.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="privacy" class="privacy">
+  <div class="wrap">
+    <h2>Built so it <span style="color:var(--green)">can't</span> spy on you.</h2>
+    <p class="sub">Android shows the same strong warning for every app that uses the Accessibility permission, which is the only way to see inside other apps. Here's what Doomsday Shield does with it. You don't have to take our word for any of it: it's all in the open code.</p>
+    <div class="checks">
+      <div class="check"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 2l20 20M8.5 16.4a5 5 0 017 0M5 12.9a10 10 0 012.9-2M10.7 5.1A16 16 0 0122.6 9M1.4 9a16 16 0 014.3-2.8M12 20h.01"/></svg></div><div><b>No internet permission</b><p>The app can't send anything anywhere. Android blocks it, and the permission list in Settings shows none.</p></div></div>
+      <div class="check"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M15 17.5l2 2 4-4"/></svg></div><div><b>Android limits which apps it sees</b><p>It only gets the apps you tick. Banking, email and password managers are never visible to it, and messaging apps are off by default.</p></div></div>
+      <div class="check"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></div><div><b>Never reads what you type</b><p>Text boxes and password fields are skipped in code.</p></div></div>
+      <div class="check"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></div><div><b>Remembers nothing</b><p>Text is checked in memory and forgotten. The only thing saved is one number: how many spoilers it blocked. Backups are off.</p></div></div>
+      <div class="check"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></div><div><b>Zero third-party code</b><p>No SDKs, ads, analytics, crash reporters or accounts. The app has no dependencies beyond Android itself.</p></div></div>
+      <div class="check"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></div><div><b>Open source, built in public</b><p>Every release is built by GitHub Actions from the public code and ships with SHA-256 checksums.</p></div></div>
+    </div>
+    <p style="margin-top:22px"><a href="privacy.html">Read the full privacy policy →</a></p>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <h2>Install in 2 minutes</h2>
+    <p class="sub">Not on the Play Store yet, so you install it straight from here. That's the same file GitHub builds from the public code.</p>
+    <div class="tabs" role="tablist">
+      <button class="on" data-t="android">Android</button>
+      <button data-t="desktop">Chrome / Edge / Brave</button>
+      <button data-t="iphone">iPhone</button>
+    </div>
+    <ol class="steps" id="t-android">
+      <li><a href="https://github.com/Alxthms2/Doomsday_shield/releases/latest/download/doomsday-shield.apk">Download the APK</a> on your phone and open it. Allow <b>Install unknown apps</b> if asked.</li>
+      <li>Open <b>Doomsday Shield</b>, tap <b>Turn on the shield</b>, and agree to the short disclosure.</li>
+      <li>In Accessibility, open <b>Downloaded apps → Doomsday Shield</b> and switch it on.<span class="note">Switch greyed out? Settings → Apps → Doomsday Shield → ⋮ → “Allow restricted settings”, then try again. Android 13+ does this for apps installed outside the Play Store.</span></li>
+      <li>Settings → Apps → Doomsday Shield → Battery → <b>Unrestricted</b>, so the phone doesn't stop the shield in the background.</li>
+      <li>Optional: add the <b>Spoiler shield</b> tile to Quick Settings for one-tap on/off.</li>
+    </ol>
+    <ol class="steps hide" id="t-desktop">
+      <li><a href="https://github.com/Alxthms2/Doomsday_shield/releases/latest/download/doomsday-shield-extension.zip">Download the extension zip</a> and unzip it.</li>
+      <li>Open <code>chrome://extensions</code> (or <code>edge://extensions</code> / <code>brave://extensions</code>) and turn on <b>Developer mode</b>.</li>
+      <li>Click <b>Load unpacked</b> and choose the unzipped folder. Pin the shield icon.</li>
+      <li>Open X or YouTube and search the movie: spoilers are blurred. Click a blur to reveal it.</li>
+    </ol>
+    <ol class="steps hide" id="t-iphone">
+      <li>Apple doesn't let any iPhone app see or cover what other apps show, so an app version isn't possible.</li>
+      <li>Your best option is to use X, YouTube and Instagram on a computer with the browser extension, or keep notifications and Explore tabs off until you've watched it.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <details><summary>Why does Android warn that this app can “see your screen”?</summary><p>Android shows that warning for every app that uses the Accessibility permission. Spoiler blockers, Reels blockers and screen-time apps all need it, because it's the only way to see what other apps display. Doomsday Shield has no internet permission, so whatever it sees can't leave your phone.</p></details>
+    <details><summary>Can it read my DMs or messages?</summary><p>Only in apps you switch on. WhatsApp, Telegram and Snapchat are off by default, and Android itself stops the shield from seeing any app you haven't ticked. Even in apps it does see, it never saves anything, and it never reads what you type.</p></details>
+    <details><summary>Does it slow my phone down or drain battery?</summary><p>It only works while one of your chosen apps is open, and only checks when the screen changes. Day to day you shouldn't notice it.</p></details>
+    <details><summary>Will it block every spoiler?</summary><p>It catches spoilers that come with text: captions, titles, hashtags, comments and on-screen labels. That's where nearly all of them are. A video with no text at all can slip through. Use <b>Strict</b> mode or add your own words for more coverage.</p></details>
+    <details><summary>Why isn't it on the Play Store?</summary><p>Google reviews apps that use the Accessibility permission more slowly, and the movie comes out on Dec 18. A Play Store version may follow. Until then the APK here is built automatically from the public source code.</p></details>
+    <details><summary>How do I verify the download?</summary><p>Each release includes <code>SHA256SUMS.txt</code> with file checksums and the APK's signing certificate. Every build log is public in the repository's Actions tab.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Doomsday Shield · <a href="privacy.html">Privacy policy</a> · <a href="https://github.com/Alxthms2/Doomsday_shield">Source code</a> · <a href="https://github.com/Alxthms2/Doomsday_shield/issues">Report a missed spoiler</a></p>
+    <p>Fan-made and not affiliated with Marvel Studios or Disney. “Avengers” and “Doctor Doom” are trademarks of their respective owners.</p>
+  </div>
+</footer>
+
+<script>
+  // Countdown to Dec 18, 2026, local midnight
+  (function(){
+    var T=new Date(2026,11,18,0,0,0).getTime();
+    function tick(){
+      var ms=T-Date.now();
+      if(ms<=0){document.getElementById('cdLabel').textContent='Now in theaters: spoilers are everywhere. Shield up.';document.getElementById('cd').style.display='none';return;}
+      document.getElementById('d').textContent=Math.floor(ms/864e5);
+      document.getElementById('h').textContent=Math.floor(ms%864e5/36e5);
+      document.getElementById('m').textContent=Math.floor(ms%36e5/6e4);
+      document.getElementById('s').textContent=Math.floor(ms%6e4/1e3);
+    }
+    tick(); setInterval(tick,1000);
+    // scale the phone mockups to fit
+    var wrap=document.querySelector('.mock-wrap'), mock=document.getElementById('mock');
+    function fit(){
+      var w=wrap.clientWidth, sc;
+      if(window.innerWidth<=760){ sc=0.78; mock.style.marginRight=(-1180*(1-sc))+'px'; }
+      else { sc=Math.min(1,w/1180); mock.style.marginRight=''; }
+      mock.style.transform='scale('+sc+')';
+      wrap.style.height=Math.ceil(mock.offsetHeight*sc)+'px';
+      if(window.innerWidth<=760){ wrap.scrollLeft=(1180*sc-w)/2; }
+    }
+    fit(); window.addEventListener('resize',fit);
+    // install tabs
+    document.querySelectorAll('.tabs button').forEach(function(b){
+      b.addEventListener('click',function(){
+        document.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x===b)});
+        ['android','desktop','iphone'].forEach(function(t){document.getElementById('t-'+t).classList.toggle('hide',t!==b.dataset.t)});
+      });
+    });
+    // Point iPhone visitors at the iPhone tab
+    if(/iPhone|iPad/.test(navigator.userAgent)){document.querySelector('[data-t="iphone"]').click();}
+  })();
+</script>
+</body>
+</html>

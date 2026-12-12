@@ -48,4 +48,27 @@
     <string name="watched">I\'ve watched it, drop the shield</string>
     <string name="enjoy">Enjoy the internet again 🎬</string>
     <string name="privacy">Runs 100% on your phone. No internet permission. No data collected.</string>
+
+    <!-- v1.1 -->
+    <string name="tile_label">Spoiler shield</string>
+    <string name="tile_on">On</string>
+    <string name="tile_off">Off</string>
+    <string name="tile_paused">Paused</string>
+
+    <string name="stats_title">Spoilers blocked</string>
+    <string name="stats_sub">on this phone · only the number is stored</string>
+    <string name="share">Share with friends</string>
+    <string name="share_text">I\'m blocking Avengers: Doomsday spoilers on Instagram, X and YouTube Shorts with Doomsday Shield 🛡 Free, open source, works offline: %1$s</string>
+    <string name="share_chooser">Share Doomsday Shield</string>
+
+    <string name="pause_1h">Pause 1 hour</string>
+    <string name="paused_until">Paused until %1$s</string>
+    <string name="resume">Resume now</string>
+
+    <string name="privacy_title">Your privacy</string>
+    <string name="privacy_points">✓  No internet permission: Android blocks this app from sending anything, anywhere.\n✓  Android only lets it see the apps you tick above. Banking, email and others are off-limits.\n✓  Never reads text boxes or passwords.\n✓  Doesn\'t save what you see. The only thing stored is the number of spoilers blocked.\n✓  No accounts, ads, analytics or trackers.\n✓  Open source: anyone can check the code.</string>
+    <string name="privacy_policy">Privacy policy</string>
+    <string name="source_code">Source code</string>
+    <string name="disclaimer">Fan-made and not affiliated with Marvel Studios or Disney. Avengers and Doctor Doom are trademarks of their owners.</string>
+    <string name="version_fmt">Version %1$s</string>
 </resources>

@@ -1,11 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  packageNames is a hard, OS-enforced limit: Android will never send this service anything
+  from apps outside this list (banking, messages you didn't opt into, etc.). The app narrows it
+  further at runtime to only the apps ticked in settings.
+-->
 <accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
-    android:accessibilityEventTypes="typeWindowContentChanged|typeViewScrolled|typeWindowStateChanged|typeWindowsChanged"
+    android:accessibilityEventTypes="typeWindowContentChanged|typeViewScrolled|typeWindowStateChanged"
     android:accessibilityFeedbackType="feedbackGeneric"
-    android:accessibilityFlags="flagReportViewIds|flagRetrieveInteractiveWindows|flagIncludeNotImportantViews"
+    android:accessibilityFlags="flagIncludeNotImportantViews"
     android:canRetrieveWindowContent="true"
     android:canPerformGestures="true"
     android:notificationTimeout="50"
+    android:packageNames="com.instagram.android,com.twitter.android,com.google.android.youtube,com.zhiliaoapp.musically,com.ss.android.ugc.trill,com.facebook.katana,com.instagram.barcelona,com.reddit.frontpage,com.google.android.googlequicksearchbox,com.android.chrome,com.snapchat.android,com.whatsapp,org.telegram.messenger"
     android:description="@string/service_description"
     android:summary="@string/service_summary"
     android:settingsActivity="com.doomsdayshield.app.MainActivity" />

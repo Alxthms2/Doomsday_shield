@@ -1,0 +1,97 @@
+:root {
+  --bg: #0b0f0d;
+  --panel: #121915;
+  --line: #1f2b24;
+  --text: #e6f4ea;
+  --muted: #8aa596;
+  --green: #4ade80;
+  --green-d: #16a34a;
+  --iron: #9ca3af;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  width: 340px;
+  background:
+    radial-gradient(140% 60% at 50% -10%, rgba(74, 222, 128, 0.16), transparent 60%),
+    var(--bg);
+  color: var(--text);
+  font: 13px/1.4 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  padding: 14px;
+}
+header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.logo { width: 36px; height: 36px; }
+.brand { flex: 1; }
+h1 { margin: 0; font-size: 15px; letter-spacing: 0.02em; }
+#status { margin: 0; color: var(--green); font-size: 12px; font-weight: 600; }
+body.off #status { color: #f87171; }
+
+.switch { position: relative; width: 42px; height: 24px; flex: none; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.switch span {
+  position: absolute; inset: 0; border-radius: 99px; background: #374151; cursor: pointer; transition: 0.2s;
+}
+.switch span::after {
+  content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%;
+  background: #fff; transition: 0.2s;
+}
+.switch input:checked + span { background: var(--green-d); }
+.switch input:checked + span::after { transform: translateX(18px); }
+
+section {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+h2 { margin: 0 0 8px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+
+.countdown { text-align: center; background: linear-gradient(180deg, #13251a, var(--panel)); }
+.cd-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); }
+.cd-grid { display: flex; justify-content: center; gap: 18px; margin: 6px 0 2px; }
+.cd-grid b { display: block; font-size: 26px; font-variant-numeric: tabular-nums; color: var(--green); line-height: 1.1; }
+.cd-grid span { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+.cd-date { font-size: 11px; color: var(--iron); }
+
+.stats { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.stat b { font-size: 24px; color: var(--green); font-variant-numeric: tabular-nums; margin-right: 6px; }
+.stat span { color: var(--muted); font-size: 12px; }
+.site { text-align: right; }
+#siteName { display: block; font-size: 11px; color: var(--iron); max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mini { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; cursor: pointer; color: var(--text); }
+.mini input { accent-color: var(--green-d); }
+
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); background: #0b110e; border: 1px solid var(--line); border-radius: 9px; padding: 3px; }
+.seg button {
+  background: transparent; border: 0; color: var(--muted); padding: 7px 0; border-radius: 7px; cursor: pointer;
+  font: 600 12px/1 inherit; font-family: inherit;
+}
+.seg button.on { background: var(--green-d); color: #fff; }
+.hint { margin: 8px 0 0; color: var(--muted); font-size: 12px; min-height: 32px; }
+
+form { display: flex; gap: 6px; }
+form input {
+  flex: 1; background: #0b110e; border: 1px solid var(--line); color: var(--text);
+  border-radius: 8px; padding: 7px 9px; font: inherit; outline: none;
+}
+form input:focus { border-color: var(--green-d); }
+form button, .watched {
+  background: var(--green-d); color: #fff; border: 0; border-radius: 8px; padding: 7px 12px;
+  font: 600 12px/1 inherit; font-family: inherit; cursor: pointer;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 4px; background: #16231b; border: 1px solid #24432f;
+  color: var(--text); border-radius: 99px; padding: 3px 4px 3px 9px; font-size: 12px;
+}
+.chip button { background: none; border: 0; color: var(--muted); cursor: pointer; font-size: 14px; line-height: 1; padding: 0 4px; }
+.chip button:hover { color: #f87171; }
+.chips:empty::before { content: "No extra words yet."; color: var(--muted); font-size: 12px; }
+
+footer { text-align: center; }
+.watched { width: 100%; padding: 10px; background: transparent; border: 1px solid #3f3f46; color: var(--text); }
+.watched:hover { border-color: var(--green); color: var(--green); }
+.fine { margin: 8px 0 0; font-size: 11px; color: var(--muted); }
+.fine a { color: var(--green); text-decoration: none; }
+.fine a:hover { text-decoration: underline; }

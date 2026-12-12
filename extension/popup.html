@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Doomsday Shield</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <img src="icons/icon48.png" alt="" class="logo" />
+    <div class="brand">
+      <h1>Doomsday Shield</h1>
+      <p id="status">Protection on</p>
+    </div>
+    <label class="switch" title="Turn protection on/off">
+      <input type="checkbox" id="enabled" checked />
+      <span></span>
+    </label>
+  </header>
+
+  <section class="countdown" id="countdown">
+    <div class="cd-label" id="cdLabel">Theatrical release</div>
+    <div class="cd-grid">
+      <div><b id="cdD">--</b><span>days</span></div>
+      <div><b id="cdH">--</b><span>hrs</span></div>
+      <div><b id="cdM">--</b><span>min</span></div>
+    </div>
+    <div class="cd-date">Dec 18, 2026</div>
+  </section>
+
+  <section class="stats">
+    <div class="stat">
+      <b id="pageCount">0</b>
+      <span>hidden on this page</span>
+    </div>
+    <div class="site">
+      <span id="siteName">this site</span>
+      <label class="mini">
+        <input type="checkbox" id="pauseSite" />
+        <span>Pause here</span>
+      </label>
+    </div>
+  </section>
+
+  <section>
+    <h2>Shield strength</h2>
+    <div class="seg" id="level">
+      <button data-v="light">Light</button>
+      <button data-v="balanced">Balanced</button>
+      <button data-v="strict">Strict</button>
+    </div>
+    <p class="hint" id="levelHint"></p>
+  </section>
+
+  <section>
+    <h2>Extra words to block</h2>
+    <form id="addForm">
+      <input id="termInput" type="text" placeholder="e.g. secret wars, latveria" maxlength="60" autocomplete="off" />
+      <button type="submit">Add</button>
+    </form>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <footer>
+    <button id="watched" class="watched">I've watched it – drop the shield</button>
+    <p class="fine">Runs 100% locally. No data collected, nothing sent. <a href="https://alxthms2.github.io/Doomsday_shield/privacy.html" target="_blank" rel="noopener">Privacy</a> · <a href="https://github.com/Alxthms2/Doomsday_shield" target="_blank" rel="noopener">Source</a></p>
+    <p class="fine">Fan-made. Not affiliated with Marvel or Disney.</p>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

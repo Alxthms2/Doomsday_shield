@@ -5,6 +5,7 @@ import android.app.AlertDialog
 import android.content.Intent
 import android.content.SharedPreferences
 import android.content.res.ColorStateList
+import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -17,6 +18,8 @@ import android.widget.LinearLayout
 import android.widget.RadioGroup
 import android.widget.Switch
 import android.widget.TextView
+import java.text.DateFormat
+import java.text.NumberFormat
 
 class MainActivity : Activity() {
 
@@ -114,6 +117,27 @@ class MainActivity : Activity() {
         }
         renderWords()
 
+        findViewById<Button>(R.id.btnShare).setOnClickListener {
+            val send = Intent(Intent.ACTION_SEND)
+                .setType("text/plain")
+                .putExtra(Intent.EXTRA_TEXT, getString(R.string.share_text, Prefs.SITE_URL))
+            startActivity(Intent.createChooser(send, getString(R.string.share_chooser)))
+        }
+
+        findViewById<Button>(R.id.btnPause).setOnClickListener {
+            val until = if (Prefs.isPaused(prefs)) 0L else System.currentTimeMillis() + 3_600_000L
+            prefs.edit().putLong(Prefs.KEY_PAUSE_UNTIL, until).putBoolean(Prefs.KEY_ENABLED, true).apply()
+            refresh()
+        }
+
+        findViewById<Button>(R.id.btnPrivacy).setOnClickListener { openUrl(Prefs.PRIVACY_URL) }
+        findViewById<Button>(R.id.btnSource).setOnClickListener { openUrl(Prefs.REPO_URL) }
+
+        val version = try {
+            packageManager.getPackageInfo(packageName, 0).versionName ?: ""
+        } catch (_: Exception) { "" }
+        findViewById<TextView>(R.id.tvVersion).text = getString(R.string.version_fmt, version)
+
         findViewById<Button>(R.id.btnWatched).setOnClickListener {
             prefs.edit().putBoolean(Prefs.KEY_ENABLED, false).apply()
             refresh()
@@ -130,6 +154,13 @@ class MainActivity : Activity() {
             .show()
     }
 
+    private fun openUrl(url: String) {
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+        } catch (_: Exception) {
+        }
+    }
+
     private fun openAccessibilitySettings() {
         startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     }
@@ -144,11 +175,19 @@ class MainActivity : Activity() {
         when {
             !svc -> { status.text = getString(R.string.status_needs_setup); status.setTextColor(0xFFFBBF24.toInt()) }
             !enabled -> { status.text = getString(R.string.status_off); status.setTextColor(0xFFF87171.toInt()) }
+            Prefs.isPaused(prefs) -> {
+                val t = DateFormat.getTimeInstance(DateFormat.SHORT).format(java.util.Date(Prefs.pausedUntil(prefs)))
+                status.text = getString(R.string.paused_until, t)
+                status.setTextColor(0xFFFBBF24.toInt())
+            }
             else -> { status.text = getString(R.string.status_on); status.setTextColor(0xFF4ADE80.toInt()) }
         }
         findViewById<Button>(R.id.btnService).text =
             getString(if (svc) R.string.btn_service_manage else R.string.btn_service_enable)
         findViewById<View>(R.id.setupCard).visibility = if (svc) View.GONE else View.VISIBLE
+        findViewById<TextView>(R.id.tvBlocked).text = NumberFormat.getIntegerInstance().format(Prefs.blocked(prefs))
+        findViewById<Button>(R.id.btnPause).text =
+            getString(if (Prefs.isPaused(prefs)) R.string.resume else R.string.pause_1h)
     }
 
     private fun updateLevelHint() {

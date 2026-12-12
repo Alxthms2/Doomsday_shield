@@ -1,0 +1,63 @@
+{
+  "manifest_version": 3,
+  "name": "Doomsday Shield \u2013 Spoiler Blocker",
+  "short_name": "Doomsday Shield",
+  "version": "1.1.0",
+  "description": "Blurs Avengers: Doomsday spoilers on X, YouTube, Reddit, Instagram, Google and any site. 100% local: no data collected, nothing sent.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Doomsday Shield",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "terms.js",
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "doomsday-shield@alxthms2.github.io",
+      "strict_min_version": "121.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    },
+    "gecko_android": {
+      "strict_min_version": "121.0"
+    }
+  },
+  "homepage_url": "https://alxthms2.github.io/Doomsday_shield/"
+}

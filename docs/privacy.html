@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy · Doomsday Shield</title>
+<meta name="description" content="Doomsday Shield collects nothing, stores nothing about you and sends nothing anywhere.">
+<link rel="icon" href="favicon.png"><meta name="theme-color" content="#0b0f0d">
+<style>
+body{margin:0;background:#0b0f0d;color:#e6f4ea;font:16.5px/1.7 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:26px 22px 60px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:26px}
+.top a{display:flex;align-items:center;gap:10px;color:#e6f4ea;text-decoration:none;font-weight:800}
+.top img{width:32px;height:32px}
+h1{font-size:34px;line-height:1.15;margin:0 0 8px}
+h2{font-size:21px;margin:34px 0 8px;color:#86efac}
+p,li{color:#c9dccf} strong{color:#fff}
+a{color:#4ade80}
+code{background:#121915;border:1px solid #1f2b24;padding:1px 6px;border-radius:6px;font-size:.9em}
+ul{padding-left:22px}
+em{color:#8aa596}
+</style></head><body><div class="wrap">
+<div class="top"><a href="./"><img src="icon.png" alt="">Doomsday Shield</a></div>
+<h1>Privacy Policy: Doomsday Shield</h1>
+<p><em>Last updated: December 12, 2026. Applies to the Doomsday Shield Android app and browser extension.</em></p>
+<p><strong>Short version:</strong> Doomsday Shield collects nothing, stores nothing about you, and sends nothing
+anywhere. It can't: the Android app has no internet permission, and the browser extension makes
+no network requests. Everything happens on your own device.</p>
+<h2>What the Android app reads, and why</h2>
+<p>Doomsday Shield uses Android's <strong>Accessibility Service API</strong>. That is the only way an app can see
+what Instagram, X, YouTube and similar apps show on screen, so it can cover spoilers.</p>
+<ul>
+<li><strong>What it reads:</strong> the text those apps show on screen (captions, titles, post text, and the
+  labels apps give to buttons and videos). It reads them <strong>only in memory</strong>, checks them against
+  a list of Doomsday-related words, and then forgets them.</li>
+<li><strong>Which apps:</strong> only the apps you tick in the app's settings. Android enforces this limit
+  itself: the app tells Android which packages it may see, and Android never sends it anything
+  from other apps (banking, email, password managers and so on). Out of the box, messaging apps
+  (WhatsApp, Telegram, Snapchat) are <strong>off</strong>.</li>
+<li><strong>What it never reads:</strong> text boxes you type into, and password fields. They're skipped in code.</li>
+<li><strong>What it does with it:</strong> it draws a cover over a matching post or video. When you swipe on a
+  cover, the app replays the same swipe on the app underneath so scrolling keeps working. That's
+  the only action it takes.</li>
+</ul>
+<h2>What is stored on your device</h2>
+<p>Only your settings (on/off, strength, chosen apps, your extra words) and <strong>one number</strong>: how many
+spoilers have been blocked. Nothing about <em>what</em> was blocked, which posts, which accounts, or
+when. Backups are turned off, so even this doesn't leave the phone through cloud backup.</p>
+<h2>What is sent anywhere</h2>
+<p><strong>Nothing.</strong> The Android app has no <code>INTERNET</code> permission. The build explicitly removes it, so no
+library can add it back. Android itself stops an app without that permission from opening network
+connections. You can check this in Settings → Apps → Doomsday Shield → Permissions, which lists
+none.</p>
+<p>The browser extension uses <code>storage</code> (to save your settings in your browser) and <code>activeTab</code> (to
+show the current site's name in the popup). It makes no network requests, has no analytics, and
+works fully offline.</p>
+<h2>No accounts, ads, analytics or trackers</h2>
+<p>There are none. No sign-up, no ad SDKs, no crash reporting, no third-party code at all: the
+Android app has <strong>zero dependencies</strong> beyond Android itself.</p>
+<h2>Verify it yourself</h2>
+<ul>
+<li>All source code is public: https://github.com/Alxthms2/Doomsday_shield</li>
+<li>Every release is built by GitHub Actions straight from that source code, and the release page
+  lists SHA-256 checksums for each file.</li>
+<li>The privacy-relevant code is in <code>ShieldService.kt</code> (what it reads), <code>AndroidManifest.xml</code> (no
+  internet) and <code>shield_service.xml</code> (which apps Android lets it see).</li>
+</ul>
+<h2>Turning it off</h2>
+<p>You can turn it off any time: with the switch in the app, the Quick Settings tile, or Android
+Settings → Accessibility → Doomsday Shield. Uninstalling removes everything.</p>
+<h2>Children</h2>
+<p>The app doesn't collect data from anyone, children included.</p>
+<h2>Changes and contact</h2>
+<p>If this policy ever changes, the new version will be posted at this address and in the repository
+history. For questions, open an issue at https://github.com/Alxthms2/Doomsday_shield/issues.</p>
+<p><em>Doomsday Shield is a fan-made tool and isn't affiliated with Marvel Studios or Disney.</em></p>
+</div></body></html>

@@ -10,6 +10,12 @@ object Prefs {
     const val KEY_LEVEL = "level"
     const val KEY_WORDS = "words"
     const val KEY_APPS = "apps"
+    const val KEY_PAUSE_UNTIL = "pause_until"
+    const val KEY_BLOCKED = "blocked_total"
+
+    const val REPO_URL = "https://github.com/Alxthms2/Doomsday_shield"
+    const val SITE_URL = "https://alxthms2.github.io/Doomsday_shield/"
+    const val PRIVACY_URL = "https://alxthms2.github.io/Doomsday_shield/privacy.html"
 
     /** Apps the shield can watch (package → label). */
     val APPS: LinkedHashMap<String, String> = linkedMapOf(
@@ -34,6 +40,11 @@ object Prefs {
     fun get(c: Context): SharedPreferences = c.getSharedPreferences(NAME, Context.MODE_PRIVATE)
 
     fun enabled(p: SharedPreferences) = p.getBoolean(KEY_ENABLED, true)
+    fun pausedUntil(p: SharedPreferences) = p.getLong(KEY_PAUSE_UNTIL, 0L)
+    fun isPaused(p: SharedPreferences) = pausedUntil(p) > System.currentTimeMillis()
+    /** Enabled and not temporarily paused. */
+    fun active(p: SharedPreferences) = enabled(p) && !isPaused(p)
+    fun blocked(p: SharedPreferences) = p.getLong(KEY_BLOCKED, 0L)
     fun level(p: SharedPreferences) = p.getString(KEY_LEVEL, "balanced") ?: "balanced"
     fun apps(p: SharedPreferences): Set<String> = p.getStringSet(KEY_APPS, null)?.toSet() ?: DEFAULT_APPS
     fun words(p: SharedPreferences): List<String> =

@@ -1,6 +1,7 @@
 package com.doomsdayshield.app
 
 import android.accessibilityservice.AccessibilityService
+import android.accessibilityservice.AccessibilityServiceInfo
 import android.accessibilityservice.GestureDescription
 import android.annotation.SuppressLint
 import android.content.SharedPreferences
@@ -29,6 +30,12 @@ import kotlin.math.abs
  * and draws a cover over any post / video / reel that looks like an Avengers: Doomsday spoiler.
  *  - Tap a cover to reveal that one item.
  *  - Swipe on a cover and the swipe is passed through to the app, so scrolling keeps working.
+ *
+ * Privacy guarantees enforced in code:
+ *  - Android only delivers events from the apps the user ticked (serviceInfo.packageNames).
+ *  - Text fields and password fields are never read.
+ *  - Nothing is written anywhere except a single "spoilers blocked" counter.
+ *  - The app has no INTERNET permission, so nothing can leave the phone.
  */
 class ShieldService : AccessibilityService(), SharedPreferences.OnSharedPreferenceChangeListener {
 
@@ -60,6 +67,23 @@ class ShieldService : AccessibilityService(), SharedPreferences.OnSharedPreferen
     private var screenH = 0
     private val scanRunnable = Runnable { scanPending = false; scan() }
 
+    // "Spoilers blocked" counter: only a number is stored, never what was blocked.
+    private val counted = LinkedHashSet<String>()
+    private var unsavedBlocks = 0L
+    private val flushRunnable = Runnable { flushCounter() }
+    private val resumeRunnable = Runnable { loadConfig(); schedule(10) }
+
+    // Android only sends us events from the chosen apps, so we don't hear about the user leaving
+    // for the home screen. While covers are visible, check twice a second who is in front.
+    private val watchdog = object : Runnable {
+        override fun run() {
+            if (covers.none { it.attached }) return
+            val pkg = try { rootInActiveWindow?.packageName?.toString() } catch (_: Exception) { null }
+            if (pkg != null && pkg !in cfg.apps) hideAll()
+            if (covers.any { it.attached }) handler.postDelayed(this, 500)
+        }
+    }
+
     // ---------------------------------------------------------------- lifecycle
 
     override fun onServiceConnected() {
@@ -70,8 +94,28 @@ class ShieldService : AccessibilityService(), SharedPreferences.OnSharedPreferen
         loadConfig()
     }
 
+    /** Ask Android to send us events ONLY from the apps the user picked. */
+    private fun applyPackageFilter() {
+        val info: AccessibilityServiceInfo = serviceInfo ?: return
+        // An empty list would mean "every app", so fall back to our own package (= nothing).
+        val pkgs = if (cfg.apps.isEmpty()) arrayOf(packageName) else cfg.apps.toTypedArray()
+        info.packageNames = pkgs
+        serviceInfo = info
+    }
+
+    private fun flushCounter() {
+        if (unsavedBlocks <= 0) return
+        val total = Prefs.blocked(prefs) + unsavedBlocks
+        unsavedBlocks = 0
+        prefs.edit().putLong(Prefs.KEY_BLOCKED, total).apply()
+    }
+
     override fun onDestroy() {
-        if (::prefs.isInitialized) prefs.unregisterOnSharedPreferenceChangeListener(this)
+        if (::prefs.isInitialized) {
+            flushCounter()
+            prefs.unregisterOnSharedPreferenceChangeListener(this)
+        }
+        handler.removeCallbacksAndMessages(null)
         removeAllCovers()
         super.onDestroy()
     }
@@ -79,6 +123,7 @@ class ShieldService : AccessibilityService(), SharedPreferences.OnSharedPreferen
     override fun onInterrupt() {}
 
     override fun onSharedPreferenceChanged(p: SharedPreferences?, key: String?) {
+        if (key == Prefs.KEY_BLOCKED) return
         loadConfig()
         revealed.clear()
         hideAll()
@@ -88,11 +133,17 @@ class ShieldService : AccessibilityService(), SharedPreferences.OnSharedPreferen
     private fun loadConfig() {
         val words = Prefs.words(prefs)
         cfg = Config(
-            enabled = Prefs.enabled(prefs),
+            enabled = Prefs.active(prefs),
             level = Prefs.level(prefs),
             apps = Prefs.apps(prefs),
             customRegex = if (words.isEmpty()) null else Terms.makeRegex(words)
         )
+        applyPackageFilter()
+        // If paused for a while, wake up automatically when the pause ends.
+        handler.removeCallbacks(resumeRunnable)
+        val until = Prefs.pausedUntil(prefs)
+        val wait = until - System.currentTimeMillis()
+        if (Prefs.enabled(prefs) && wait > 0) handler.postDelayed(resumeRunnable, wait + 500)
     }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
@@ -128,7 +179,20 @@ class ShieldService : AccessibilityService(), SharedPreferences.OnSharedPreferen
         } catch (_: Exception) {
             // Nodes can go stale mid-walk while the app updates; the next event rescans.
         }
-        render(dedupe(hits))
+        val shown = dedupe(hits)
+        countNew(shown)
+        render(shown)
+    }
+
+    private fun countNew(hits: List<Hit>) {
+        var added = 0
+        for (h in hits) if (counted.add(h.key)) added++
+        while (counted.size > 500) counted.remove(counted.first())
+        if (added > 0) {
+            unsavedBlocks += added
+            handler.removeCallbacks(flushRunnable)
+            handler.postDelayed(flushRunnable, 4000)
+        }
     }
 
     @Suppress("DEPRECATION")
@@ -197,7 +261,7 @@ class ShieldService : AccessibilityService(), SharedPreferences.OnSharedPreferen
     }
 
     private fun ownText(n: AccessibilityNodeInfo): String? {
-        if (n.isEditable) return null // never block what the user is typing
+        if (n.isEditable || n.isPassword) return null // never read typing boxes or passwords
         val parts = listOfNotNull(n.text?.toString(), n.contentDescription?.toString())
         return if (parts.isEmpty()) null else parts.joinToString(" ")
     }
@@ -258,6 +322,8 @@ class ShieldService : AccessibilityService(), SharedPreferences.OnSharedPreferen
             } catch (_: Exception) { c.attached = false }
         }
         for (i in hits.size until covers.size) detach(covers[i])
+        handler.removeCallbacks(watchdog)
+        if (hits.isNotEmpty()) handler.postDelayed(watchdog, 500)
     }
 
     private fun detach(c: Cover) {
