@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Doomsday Shield</string>
+    <string name="service_label">Doomsday Shield</string>
+    <string name="service_summary">Covers Avengers: Doomsday spoilers in Instagram, X, YouTube Shorts, TikTok and more.</string>
+    <string name="service_description">Doomsday Shield reads the text shown on screen in the apps you pick (Instagram, X, YouTube and others), only in your phone\'s memory, to spot posts and videos that mention Avengers: Doomsday. It covers them with a panel you can tap to reveal, and replays your swipes so scrolling keeps working. Nothing is saved, logged or sent anywhere.</string>
+
+    <string name="tagline">Spoiler blocker for Avengers: Doomsday</string>
+    <string name="status_on">Protection on</string>
+    <string name="status_off">Protection off</string>
+    <string name="status_needs_setup">One step left: turn on the shield</string>
+
+    <string name="setup_title">Set up</string>
+    <string name="setup_body">Android needs you to switch the shield on in Accessibility settings. Open it, tap Doomsday Shield (it may be under \"Downloaded apps\" or \"Installed apps\"), and turn it on.\n\nIf the switch is greyed out (Android 13+ for apps installed outside the Play Store): open Settings › Apps › Doomsday Shield, tap ⋮ in the top corner, choose \"Allow restricted settings\", then try again.</string>
+    <string name="btn_service_enable">Turn on the shield</string>
+    <string name="btn_service_manage">Accessibility settings</string>
+
+    <string name="disclosure_title">Before you turn it on</string>
+    <string name="disclosure_body">Doomsday Shield uses Android\'s Accessibility Service API.\n\nWhy: to read the text that Instagram, X, YouTube and the other apps you pick show on screen, so it can find posts and videos about Avengers: Doomsday and cover them. It also replays your swipe when you scroll over a cover.\n\nWhat it does NOT do: it doesn\'t save, log, share or send anything you see or type. Everything happens on your phone, in memory. It ignores text fields, so it never reads what you type.\n\nYou can turn it off any time here or in Android settings.</string>
+    <string name="disclosure_agree">I agree, open settings</string>
+    <string name="disclosure_decline">Not now</string>
+
+    <string name="protection">Protection</string>
+    <string name="cd_label">Theatrical release · Dec 18, 2026</string>
+    <string name="cd_value">%1$d days  %2$d hrs  %3$d min</string>
+    <string name="cd_out">Now in theaters: spoilers are everywhere</string>
+    <string name="cd_days_out">%1$d days since release</string>
+
+    <string name="strength">Shield strength</string>
+    <string name="light">Light</string>
+    <string name="balanced">Balanced (recommended)</string>
+    <string name="strict">Strict</string>
+    <string name="hint_light">Only covers posts that mention the movie AND look spoilery (leaks, deaths, cameos, endings).</string>
+    <string name="hint_balanced">Covers anything clearly about Avengers: Doomsday or Doctor Doom.</string>
+    <string name="hint_strict">Also covers cast and character names (Thor, Magneto, Fantastic Four…). Expect some over-blocking.</string>
+
+    <string name="apps">Apps to protect</string>
+    <string name="words">Extra words to block</string>
+    <string name="word_hint">e.g. secret wars, latveria</string>
+    <string name="add">Add</string>
+    <string name="no_words">No extra words yet.</string>
+    <string name="word_row">✕  %1$s</string>
+    <string name="words_note">Tap a word to remove it.</string>
+
+    <string name="how_title">How it works</string>
+    <string name="how_body">• Spoiler posts, tweets and videos get a dark green cover.\n• Tap a cover to reveal that one item.\n• Swipe on a cover to keep scrolling; your swipe is passed through.\n• Reels and Shorts that match fill the screen: swipe up to skip.</string>
+
+    <string name="watched">I\'ve watched it, drop the shield</string>
+    <string name="enjoy">Enjoy the internet again 🎬</string>
+    <string name="privacy">Runs 100% on your phone. No internet permission. No data collected.</string>
+</resources>
